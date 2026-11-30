@@ -1,12 +1,8 @@
 import os
-from dotenv import load_dotenv
-load_dotenv()
-
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret")
-        SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL") or (
-        f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
-        f"@{os.getenv('DB_HOST', 'localhost')}/{os.getenv('DB_NAME', 'interview_ai')}"
-        if os.getenv("DB_USER") else
-        "sqlite:///" + os.path.join(os.path.dirname(__file__), "app.db")
-    )
+    SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///app.db")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "uploads")
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024
+    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
