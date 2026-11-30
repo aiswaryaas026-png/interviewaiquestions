@@ -4,115 +4,78 @@
 <title>Student Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-*{box-sizing:border-box} body{font-family:Arial;background:#f1f5f9;margin:0}
-.top{background:#1e293b;color:white;padding:16px 20px;display:flex;justify-content:space-between}
-.top a{color:white;background:#ef4444;padding:8px 14px;border-radius:8px;text-decoration:none}
-.wrap{max-width:900px;margin:auto;padding:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{border:0;padding:10px 16px;border-radius:20px;background:white;font-weight:bold;cursor:pointer}
-.tabs button.active{background:#2563eb;color:white}
-.card{background:white;padding:18px;border-radius:14px;margin-top:12px}
+*{box-sizing:border-box} body{font-family:'Segoe UI',Arial;background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;margin:0}
+.top{background:rgba(0,0,0,.25);backdrop-filter:blur(10px);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.top a{color:white;background:#ff4757;padding:9px 16px;border-radius:20px;text-decoration:none;font-weight:bold}
+.wrap{max-width:920px;margin:auto;padding:16px}
+.welcome{background:linear-gradient(135deg,#ff6b6b,#feca57);color:white;padding:22px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.welcome h2{margin:0;font-size:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs button{border:0;padding:11px 18px;border-radius:25px;background:white;font-weight:bold;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.tabs button.active{background:#1e293b;color:white}
+.card{background:white;padding:20px;border-radius:20px;margin-top:14px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
 .hidden{display:none}
-.btn{background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
-.btn2{background:#22c55e}
-textarea,input{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:8px 0}
-.q{border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin:10px 0}
-.bar{height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden}
-.fill{height:12px;background:#22c55e;width:0%}
+.btn{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:0;padding:13px 20px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;font-size:16px}
+.btn2{background:linear-gradient(135deg,#00b894,#00cec9)}
+textarea,input{width:100%;padding:13px;border-radius:12px;border:2px solid #dfe6e9;margin:8px 0;font-size:15px}
+.q{background:#f8f9ff;border-left:5px solid #667eea;padding:14px;border-radius:12px;margin:10px 0}
+.q:nth-child(even){border-left-color:#f093fb;background:#fff5fb}
+.bar{height:14px;background:#dfe6e9;border-radius:20px;overflow:hidden}
+.fill{height:14px;background:linear-gradient(90deg,#00b894,#00cec9);width:0%}
+.badge{display:inline-block;background:#ffeaa7;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="top"><b>Student Dashboard</b><a href="/logout">Logout</a></div>
+<div class="top"><b>✦ InterviewPrep - Student Dashboard</b><a href="/logout">Logout</a></div>
 <div class="wrap">
-<div class="card"><h2 style="margin:0">Welcome! Welcome back</h2><p>Total Interviews: <b>{{ stats.total if stats else 0 }}</b></p></div>
+<div class="welcome"><h2>Welcome Back! 👋</h2><p>Ready to ace your next interview? Start your practice now.</p><span class="badge">Total Interviews: {{ stats.total if stats else 0 }}</span></div>
+
 <div class="tabs">
-<button class="active" onclick="show('mock',this)">Mock Interview</button>
-<button onclick="show('s',this)">Study Materials</button>
-<button onclick="show('r',this)">Resume Match</button>
-<button onclick="show('i',this)">My Interviews</button>
+<button class="active" onclick="show('mock',this)">🎤 Mock Interview</button>
+<button onclick="show('s',this)">📚 Study Materials</button>
+<button onclick="show('r',this)">📄 Resume Match</button>
+<button onclick="show('i',this)">📋 My Interviews</button>
 </div>
 
 <div id="mock" class="card">
-<h3>Mock Interview - 10 Questions</h3>
-<div id="startBox"><p>This mock interview contains 10 questions - HR and Technical mixed. Are you ready?</p><button class="btn btn2" onclick="startInterview()">Start Interview</button></div>
-<div id="quizBox" class="hidden">
-<p id="progress"></p>
-<h3 id="qtext"></h3>
-<textarea id="ans" placeholder="Type your answer here..."></textarea>
-<button class="btn" onclick="nextQ()">Next</button>
-</div>
-<div id="resultBox" class="hidden">
-<h2 id="scoreText"></h2><p id="feedback"></p>
-<button class="btn btn2" onclick="startInterview()">Try Again</button>
-</div>
-<h4>All Questions List (For Practice):</h4>
-<div id="allQs"></div>
+<h3 style="color:#667eea">🎤 Mock Interview - 10 Questions</h3>
+<div id="startBox"><p>This mock interview contains 10 questions - HR and Technical mixed. Are you ready?</p><button class="btn btn2" onclick="startInterview()">▶ Start Interview</button></div>
+<div id="quizBox" class="hidden"><p id="progress"></p><h3 id="qtext"></h3><textarea id="ans" placeholder="Type your answer here..."></textarea><button class="btn" onclick="nextQ()">Next Question →</button></div>
+<div id="resultBox" class="hidden"><h2 id="scoreText"></h2><p id="feedback"></p><button class="btn btn2" onclick="startInterview()">Try Again</button></div>
+<h4>All Questions List (For Practice):</h4><div id="allQs"></div>
 </div>
 
 <div id="s" class="card hidden">
-<h3>Study Materials</h3>
-<p>Python: <a href="https://www.w3schools.com/python/" target="_blank">W3Schools Python</a></p>
-<p>HTML: <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a></p>
-<p>SQL: <a href="https://www.w3schools.com/sql/" target="_blank">W3Schools SQL</a></p>
-<p>HR Interview Tips: <a href="https://www.indeed.com/career-advice/interviewing" target="_blank">Indeed Interview Guide</a></p>
+<h3 style="color:#e17055">📚 Study Materials</h3>
+<div class="q"><b>🐍 Python</b><br><a href="https://www.w3schools.com/python/" target="_blank">W3Schools Python →</a></div>
+<div class="q"><b>🌐 HTML & CSS</b><br><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML →</a></div>
+<div class="q"><b>🗄️ SQL</b><br><a href="https://www.w3schools.com/sql/" target="_blank">W3Schools SQL →</a></div>
+<div class="q"><b>💼 HR Interview Tips</b><br><a href="https://www.indeed.com/career-advice/interviewing" target="_blank">Indeed Interview Guide →</a></div>
 </div>
 
 <div id="r" class="card hidden">
-<h3>Resume Match Checker</h3>
+<h3 style="color:#00b894">📄 Resume Match Checker</h3>
 <p>Paste your resume text below to check how well it matches the job role.</p>
-<textarea id="resume" placeholder="Paste your resume here... Example: Python, HTML, SQL, Communication..."></textarea>
+<textarea id="resume" placeholder="Paste your resume here..."></textarea>
 <input id="job" value="Python Developer">
 <button class="btn" onclick="check()">Check Match Percentage</button>
 <div style="margin-top:12px"><div class="bar"><div class="fill" id="fill"></div></div><h2 id="result">Match: 0%</h2><p id="missing"></p></div>
 </div>
 
-<div id="i" class="card hidden"><h3>My Interviews</h3>
+<div id="i" class="card hidden"><h3>📋 My Interviews</h3>
 {% if sessions %}{% for s in sessions %}<div class="q">{{ s.title if s.title else 'Interview' }} - Score: {{ s.score if s.score else 0 }}</div>{% endfor %}{% else %}<p>No interviews completed yet.</p>{% endif %}
 </div>
 </div>
 
 <script>
-let qs=[
-"Tell me about yourself?",
-"Why should we hire you?",
-"What is Python? What can you build with it?",
-"What is HTML and CSS?",
-"Tell us about your project?",
-"What are your strengths and weaknesses?",
-"Where do you see yourself in 5 years?",
-"What is SQL? Give an example.",
-"How do you handle a problem while working in a team?",
-"Why did you choose this field?"
-];
+let qs=["Tell me about yourself?","Why should we hire you?","What is Python? What can you build with it?","What is HTML and CSS?","Tell us about your project?","What are your strengths and weaknesses?","Where do you see yourself in 5 years?","What is SQL? Give an example.","How do you handle a problem while working in a team?","Why did you choose this field?"];
 let idx=0, answers=[];
 document.getElementById('allQs').innerHTML=qs.map((q,i)=>`<div class="q"><b>${i+1}. ${q}</b></div>`).join('');
 function show(id,btn){['mock','s','r','i'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
 function startInterview(){idx=0;answers=[];document.getElementById('startBox').classList.add('hidden');document.getElementById('resultBox').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');showQ();}
 function showQ(){document.getElementById('progress').innerText=`Question ${idx+1} / ${qs.length}`;document.getElementById('qtext').innerText=qs[idx];document.getElementById('ans').value='';}
-function nextQ(){
-let a=document.getElementById('ans').value.trim();
-if(!a){alert('Please type your answer!');return;}
-answers.push(a);
-idx++;
-if(idx<qs.length){showQ();}
-else{
-document.getElementById('quizBox').classList.add('hidden');
-document.getElementById('resultBox').classList.remove('hidden');
-let total=answers.reduce((s,x)=>s+x.length,0);
-let score=Math.min(100,Math.round(40+(total/10)));
-document.getElementById('scoreText').innerText=`Your Score: ${score}/100`;
-document.getElementById('feedback').innerText=score>70?'Excellent! You are ready for interviews.':'Good attempt! Practice more and write longer, detailed answers.';
-}
-}
-function check(){
-let t=document.getElementById('resume').value.toLowerCase();
-let skills=['python','html','css','sql','communication','project','javascript','excel'];
-let f=skills.filter(s=>t.includes(s));let p=Math.round(f.length/skills.length*100);
-document.getElementById('fill').style.width=p+'%';
-document.getElementById('result').innerText='Match: '+p+'%';
-document.getElementById('missing').innerText='Found: '+f.join(', ')+' | Missing: '+skills.filter(s=>!t.includes(s)).join(', ');
-if(!t)alert('Please paste your resume!');
-}
+function nextQ(){let a=document.getElementById('ans').value.trim();if(!a){alert('Please type your answer!');return;}answers.push(a);idx++;if(idx<qs.length){showQ();}else{document.getElementById('quizBox').classList.add('hidden');document.getElementById('resultBox').classList.remove('hidden');let total=answers.reduce((s,x)=>s+x.length,0);let score=Math.min(100,Math.round(40+(total/10)));document.getElementById('scoreText').innerText=`Your Score: ${score}/100`;document.getElementById('feedback').innerText=score>70?'Excellent! You are ready for interviews.':'Good attempt! Practice more and write longer, detailed answers.';}}
+function check(){let t=document.getElementById('resume').value.toLowerCase();let skills=['python','html','css','sql','communication','project','javascript','excel'];let f=skills.filter(s=>t.includes(s));let p=Math.round(f.length/skills.length*100);document.getElementById('fill').style.width=p+'%';document.getElementById('result').innerText='Match: '+p+'%';document.getElementById('missing').innerText='Found: '+f.join(', ')+' | Missing: '+skills.filter(s=>!t.includes(s)).join(', ');if(!t)alert('Please paste your resume!');}
 </script>
 </body>
 </html>
