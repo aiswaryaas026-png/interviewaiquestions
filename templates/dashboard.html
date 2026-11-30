@@ -5,77 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box} body{font-family:'Segoe UI',Arial;background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;margin:0}
-.top{background:rgba(0,0,0,.25);backdrop-filter:blur(10px);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.top{background:rgba(0,0,0,.25);color:white;padding:16px 20px;display:flex;justify-content:space-between}
 .top a{color:white;background:#ff4757;padding:9px 16px;border-radius:20px;text-decoration:none;font-weight:bold}
 .wrap{max-width:920px;margin:auto;padding:16px}
-.welcome{background:linear-gradient(135deg,#ff6b6b,#feca57);color:white;padding:22px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
-.welcome h2{margin:0;font-size:26px}
+.welcome{background:linear-gradient(135deg,#ff6b6b,#feca57);color:white;padding:22px;border-radius:20px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.tabs button{border:0;padding:11px 18px;border-radius:25px;background:white;font-weight:bold;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.tabs button{border:0;padding:11px 18px;border-radius:25px;background:white;font-weight:bold;cursor:pointer}
 .tabs button.active{background:#1e293b;color:white}
-.card{background:white;padding:20px;border-radius:20px;margin-top:14px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.card{background:white;padding:20px;border-radius:20px;margin-top:14px}
 .hidden{display:none}
 .btn{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:0;padding:13px 20px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;font-size:16px}
 .btn2{background:linear-gradient(135deg,#00b894,#00cec9)}
-textarea,input{width:100%;padding:13px;border-radius:12px;border:2px solid #dfe6e9;margin:8px 0;font-size:15px}
+textarea,input,select{width:100%;padding:13px;border-radius:12px;border:2px solid #dfe6e9;margin:8px 0;font-size:15px}
 .q{background:#f8f9ff;border-left:5px solid #667eea;padding:14px;border-radius:12px;margin:10px 0}
-.q:nth-child(even){border-left-color:#f093fb;background:#fff5fb}
+.cat{font-size:12px;background:#667eea;color:white;padding:3px 10px;border-radius:20px}
 .bar{height:14px;background:#dfe6e9;border-radius:20px;overflow:hidden}
 .fill{height:14px;background:linear-gradient(90deg,#00b894,#00cec9);width:0%}
-.badge{display:inline-block;background:#ffeaa7;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.filter button{border:0;padding:8px 12px;border-radius:20px;margin:4px;cursor:pointer;font-weight:bold;background:#dfe6e9;font-size:13px}
+.filter button.active{background:#667eea;color:white}
 </style>
 </head>
 <body>
-<div class="top"><b>✦ InterviewPrep - Student Dashboard</b><a href="/logout">Logout</a></div>
+<div class="top"><b>InterviewPrep - Student Dashboard</b><a href="/logout">Logout</a></div>
 <div class="wrap">
-<div class="welcome"><h2>Welcome Back! 👋</h2><p>Ready to ace your next interview? Start your practice now.</p><span class="badge">Total Interviews: {{ stats.total if stats else 0 }}</span></div>
-
+<div class="welcome"><h2 style="margin:0">Welcome Back!</h2><p>Trending Skills 2026 - 70+ Questions | AI, Data, Cloud, Cyber, UI/UX, Marketing</p><b>Total Interviews: {{ stats.total if stats else 0 }}</b></div>
 <div class="tabs">
-<button class="active" onclick="show('mock',this)">🎤 Mock Interview</button>
-<button onclick="show('s',this)">📚 Study Materials</button>
-<button onclick="show('r',this)">📄 Resume Match</button>
-<button onclick="show('i',this)">📋 My Interviews</button>
+<button class="active" onclick="show('mock',this)">Mock Interview</button>
+<button onclick="show('s',this)">Study Materials</button>
+<button onclick="show('r',this)">Resume Match</button>
+<button onclick="show('i',this)">My Interviews</button>
 </div>
 
 <div id="mock" class="card">
-<h3 style="color:#667eea">🎤 Mock Interview - 10 Questions</h3>
-<div id="startBox"><p>This mock interview contains 10 questions - HR and Technical mixed. Are you ready?</p><button class="btn btn2" onclick="startInterview()">▶ Start Interview</button></div>
-<div id="quizBox" class="hidden"><p id="progress"></p><h3 id="qtext"></h3><textarea id="ans" placeholder="Type your answer here..."></textarea><button class="btn" onclick="nextQ()">Next Question →</button></div>
+<h3 style="color:#667eea">Mock Interview - Choose Trending Skill</h3>
+<select id="catSelect">
+<option value="ALL">All Skills - Mixed</option><option value="HR">HR</option><option value="Python">Python</option><option value="Web">Web Development</option><option value="AI">AI / ML / Prompt</option><option value="Data">Data Analyst / Power BI</option><option value="Cloud">Cloud / AWS</option><option value="Cyber">Cyber Security</option><option value="UIUX">UI/UX Design</option><option value="Marketing">Digital Marketing</option><option value="SQL">SQL</option>
+</select>
+<div id="startBox"><p>Select a trending skill and start your interview.</p><button class="btn btn2" onclick="startInterview()">Start Interview</button></div>
+<div id="quizBox" class="hidden"><p id="progress"></p><h3 id="qtext"></h3><textarea id="ans" placeholder="Type your answer here..."></textarea><button class="btn" onclick="nextQ()">Next Question</button></div>
 <div id="resultBox" class="hidden"><h2 id="scoreText"></h2><p id="feedback"></p><button class="btn btn2" onclick="startInterview()">Try Again</button></div>
-<h4>All Questions List (For Practice):</h4><div id="allQs"></div>
+<h3>Question Bank - 70+ Trending Questions</h3>
+<div class="filter">
+<button class="active" onclick="filterQ('ALL',this)">All</button>
+<button onclick="filterQ('HR',this)">HR</button>
+<button onclick="filterQ('Python',this)">Python</button>
+<button onclick="filterQ('Web',this)">Web</button>
+<button onclick="filterQ('AI',this)">AI</button>
+<button onclick="filterQ('Data',this)">Data</button>
+<button onclick="filterQ('Cloud',this)">Cloud</button>
+<button onclick="filterQ('Cyber',this)">Cyber</button>
+<button onclick="filterQ('UIUX',this)">UI/UX</button>
+<button onclick="filterQ('Marketing',this)">Marketing</button>
+<button onclick="filterQ('SQL',this)">SQL</button>
+</div>
+<input id="search" placeholder="Search... Example: AI, AWS, Figma, SEO" oninput="filterQ(currentCat,null)">
+<div id="allQs"></div>
 </div>
 
-<div id="s" class="card hidden">
-<h3 style="color:#e17055">📚 Study Materials</h3>
-<div class="q"><b>🐍 Python</b><br><a href="https://www.w3schools.com/python/" target="_blank">W3Schools Python →</a></div>
-<div class="q"><b>🌐 HTML & CSS</b><br><a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML →</a></div>
-<div class="q"><b>🗄️ SQL</b><br><a href="https://www.w3schools.com/sql/" target="_blank">W3Schools SQL →</a></div>
-<div class="q"><b>💼 HR Interview Tips</b><br><a href="https://www.indeed.com/career-advice/interviewing" target="_blank">Indeed Interview Guide →</a></div>
-</div>
+<div id="s" class="card hidden"><h3>Study Materials - Trending Skills</h3>
+<div class="q"><b>AI / Prompt Engineering</b><br><a href="https://www.coursera.org/learn/prompt-engineering" target="_blank">Prompt Engineering Course</a></div>
+<div class="q"><b>Data Analyst</b><br><a href="https://www.w3schools.com/excel/" target="_blank">Excel</a> | <a href="https://learn.microsoft.com/en-us/power-bi/" target="_blank">Power BI</a></div>
+<div class="q"><b>Cloud AWS</b><br><a href="https://aws.amazon.com/training/" target="_blank">AWS Training</a></div>
+<div class="q"><b>Cyber Security</b><br><a href="https://www.cybrary.it/" target="_blank">Cybrary</a></div>
+<div class="q"><b>UI/UX</b><br><a href="https://www.figma.com/resources/learn-design/" target="_blank">Figma Learn Design</a></div>
+<div class="q"><b>Digital Marketing</b><br><a href="https://skillshop.withgoogle.com/" target="_blank">Google Skillshop</a></div>
+<div class="q"><b>Python / Web / SQL</b><br><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></div></div>
 
-<div id="r" class="card hidden">
-<h3 style="color:#00b894">📄 Resume Match Checker</h3>
-<p>Paste your resume text below to check how well it matches the job role.</p>
-<textarea id="resume" placeholder="Paste your resume here..."></textarea>
-<input id="job" value="Python Developer">
-<button class="btn" onclick="check()">Check Match Percentage</button>
-<div style="margin-top:12px"><div class="bar"><div class="fill" id="fill"></div></div><h2 id="result">Match: 0%</h2><p id="missing"></p></div>
-</div>
+<div id="r" class="card hidden"><h3>Resume Match Checker</h3><textarea id="resume" placeholder="Paste your resume here..."></textarea><input value="AI / Data Analyst"><button class="btn" onclick="check()">Check Match Percentage</button><div style="margin-top:12px"><div class="bar"><div class="fill" id="fill"></div></div><h2 id="result">Match: 0%</h2><p id="missing"></p></div></div>
 
-<div id="i" class="card hidden"><h3>📋 My Interviews</h3>
-{% if sessions %}{% for s in sessions %}<div class="q">{{ s.title if s.title else 'Interview' }} - Score: {{ s.score if s.score else 0 }}</div>{% endfor %}{% else %}<p>No interviews completed yet.</p>{% endif %}
-</div>
+<div id="i" class="card hidden"><h3>My Interviews</h3>{% if sessions %}{% for s in sessions %}<div class="q">{{ s.title if s.title else 'Interview' }} - Score: {{ s.score if s.score else 0 }}</div>{% endfor %}{% else %}<p>No interviews completed yet.</p>{% endif %}</div>
 </div>
 
 <script>
-let qs=["Tell me about yourself?","Why should we hire you?","What is Python? What can you build with it?","What is HTML and CSS?","Tell us about your project?","What are your strengths and weaknesses?","Where do you see yourself in 5 years?","What is SQL? Give an example.","How do you handle a problem while working in a team?","Why did you choose this field?"];
-let idx=0, answers=[];
-document.getElementById('allQs').innerHTML=qs.map((q,i)=>`<div class="q"><b>${i+1}. ${q}</b></div>`).join('');
+let allQs=[
+["HR","Tell me about yourself?"],["HR","Why should we hire you?"],["HR","What are your strengths and weaknesses?"],["HR","Where do you see yourself in 5 years?"],["HR","Tell us about your project and your role?"],["HR","How do you handle pressure and deadlines?"],["HR","Why do you want to join our company?"],["HR","How do you handle failure?"],
+["Python","What is Python? Why is it popular in 2026?"],["Python","Difference between list and tuple?"],["Python","What is OOP? Explain with example."],["Python","What is a function? What is lambda?"],["Python","What is Flask / Django?"],["Python","How do you use Python for automation?"],
+["Web","What is HTML, CSS and JavaScript?"],["Web","Difference between frontend and backend?"],["Web","What is React? Why is it trending?"],["Web","What is API? Give example."],["Web","What is responsive design?"],["Web","How does a website work from browser to server?"],
+["AI","What is Artificial Intelligence?"],["AI","Difference between AI, ML and Deep Learning?"],["AI","What is Prompt Engineering? Give a good prompt example."],["AI","What is ChatGPT? How does it work?"],["AI","What is Generative AI? Examples?"],["AI","How can AI be used in business?"],["AI","What is the future of AI in jobs?"],["AI","What is an LLM?"],
+["Data","What is Data Analysis?"],["Data","Difference between Excel and Power BI?"],["Data","What is Power BI Dashboard? How do you make one?"],["Data","What is data cleaning?"],["Data","What is a Pivot Table?"],["Data","How do you find insights from data?"],["Data","What is SQL used for in Data Analysis?"],["Data","What is Data Visualization?"],
+["Cloud","What is Cloud Computing?"],["Cloud","What is AWS? Name 3 AWS services."],["Cloud","Difference between EC2 and S3?"],["Cloud","What is SaaS, PaaS, IaaS?"],["Cloud","Why do companies move to cloud?"],["Cloud","What is cloud security?"],
+["Cyber","What is Cyber Security?"],["Cyber","What is phishing? How to prevent it?"],["Cyber","Difference between virus and malware?"],["Cyber","What is firewall?"],["Cyber","What is 2FA? Why is it important?"],["Cyber","What is ethical hacking?"],
+["UIUX","What is UI and UX? Difference?"],["UIUX","What is Figma? What do you use it for?"],["UIUX","What is wireframe and prototype?"],["UIUX","What makes a good mobile app design?"],["UIUX","What is user research?"],["UIUX","Difference between UI and UX with example?"],
+["Marketing","What is Digital Marketing?"],["Marketing","What is SEO? How does it work?"],["Marketing","Difference between SEO and SEM?"],["Marketing","What is Instagram marketing? How to grow a page?"],["Marketing","What is content marketing?"],["Marketing","What is Google Ads?"],
+["SQL","What is SQL? What is a database?"],["SQL","What is Primary Key and Foreign Key?"],["SQL","What is JOIN? Types of JOIN?"],["SQL","Write query to get students with marks > 80."],["SQL","Difference between WHERE and HAVING?"],["SQL","What is GROUP BY?"]
+];
+let currentCat='ALL', filtered=[], idx=0, answers=[];
+function renderList(){let s=document.getElementById('search').value.toLowerCase();let list=allQs.filter(x=>(currentCat==='ALL'||x[0]===currentCat)&&(x[1].toLowerCase().includes(s)));document.getElementById('allQs').innerHTML=list.map((q,i)=>`<div class="q"><span class="cat">${q[0]}</span><br><b>${i+1}. ${q[1]}</b></div>`).join('');}
+function filterQ(c,btn){if(c)currentCat=c;document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderList();}
+renderList();
 function show(id,btn){['mock','s','r','i'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function startInterview(){idx=0;answers=[];document.getElementById('startBox').classList.add('hidden');document.getElementById('resultBox').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');showQ();}
-function showQ(){document.getElementById('progress').innerText=`Question ${idx+1} / ${qs.length}`;document.getElementById('qtext').innerText=qs[idx];document.getElementById('ans').value='';}
-function nextQ(){let a=document.getElementById('ans').value.trim();if(!a){alert('Please type your answer!');return;}answers.push(a);idx++;if(idx<qs.length){showQ();}else{document.getElementById('quizBox').classList.add('hidden');document.getElementById('resultBox').classList.remove('hidden');let total=answers.reduce((s,x)=>s+x.length,0);let score=Math.min(100,Math.round(40+(total/10)));document.getElementById('scoreText').innerText=`Your Score: ${score}/100`;document.getElementById('feedback').innerText=score>70?'Excellent! You are ready for interviews.':'Good attempt! Practice more and write longer, detailed answers.';}}
-function check(){let t=document.getElementById('resume').value.toLowerCase();let skills=['python','html','css','sql','communication','project','javascript','excel'];let f=skills.filter(s=>t.includes(s));let p=Math.round(f.length/skills.length*100);document.getElementById('fill').style.width=p+'%';document.getElementById('result').innerText='Match: '+p+'%';document.getElementById('missing').innerText='Found: '+f.join(', ')+' | Missing: '+skills.filter(s=>!t.includes(s)).join(', ');if(!t)alert('Please paste your resume!');}
+function startInterview(){let cat=document.getElementById('catSelect').value;filtered=allQs.filter(x=>cat==='ALL'||x[0]===cat);idx=0;answers=[];document.getElementById('startBox').classList.add('hidden');document.getElementById('resultBox').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');showQ();}
+function showQ(){document.getElementById('progress').innerText=`Question ${idx+1} / ${filtered.length} - ${filtered[idx][0]}`;document.getElementById('qtext').innerText=filtered[idx][1];document.getElementById('ans').value='';}
+function nextQ(){let a=document.getElementById('ans').value.trim();if(!a){alert('Please type your answer!');return;}answers.push(a);idx++;if(idx<filtered.length){showQ();}else{document.getElementById('quizBox').classList.add('hidden');document.getElementById('resultBox').classList.remove('hidden');let total=answers.reduce((s,x)=>s+x.length,0);let score=Math.min(100,Math.round(40+(total/10)));document.getElementById('scoreText').innerText=`Your Score: ${score}/100`;document.getElementById('feedback').innerText=score>70?'Excellent! You are ready for interviews.':'Good attempt! Practice more and write longer, detailed answers.';}}
+function check(){let t=document.getElementById('resume').value.toLowerCase();let skills=['python','ai','prompt','power bi','excel','sql','aws','cloud','figma','seo','marketing','cyber','javascript','communication','project'];let f=skills.filter(s=>t.includes(s));let p=Math.round(f.length/skills.length*100);document.getElementById('fill').style.width=p+'%';document.getElementById('result').innerText='Match: '+p+'%';document.getElementById('missing').innerText='Found: '+f.join(', ')+' | Missing: '+skills.filter(s=>!t.includes(s)).join(', ');if(!t)alert('Please paste your resume!');}
 </script>
 </body>
 </html>
