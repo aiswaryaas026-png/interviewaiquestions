@@ -1,19 +1,97 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Dashboard</title>
+<title>Student Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font-family:Arial;background:#f4f4f4;padding:30px}
-.box{background:white;max-width:600px;margin:auto;padding:30px;border-radius:12px;text-align:center}
-a{display:inline-block;margin:10px;padding:12px 20px;background:#2563eb;color:white;text-decoration:none;border-radius:8px}
+*{box-sizing:border-box} body{font-family:Arial;background:#f1f5f9;margin:0;padding:0}
+.top{background:#1e293b;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.top a{color:white;text-decoration:none;background:#ef4444;padding:8px 14px;border-radius:8px}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tabs button{border:0;padding:10px 16px;border-radius:20px;background:white;cursor:pointer;font-weight:bold}
+.tabs button.active{background:#2563eb;color:white}
+.card{background:white;padding:18px;border-radius:14px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.hidden{display:none}
+.q{border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin:10px 0}
+.q b{color:#1e293b} .ans{color:#475569;margin-top:6px}
+textarea{width:100%;height:140px;padding:12px;border-radius:10px;border:1px solid #cbd5e1}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;margin:8px 0}
+.btn{background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+a.link{color:#2563eb;text-decoration:none;font-weight:bold}
+.bar{height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.fill{height:12px;background:#22c55e;width:0%}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>Welcome to Dashboard 🎉</h1>
-<p>Register success aayi! Nee ippo login aayittundu.</p>
-<a href="/">Home</a>
-<a href="/logout">Logout</a>
+<div class="top"><b>🎓 Student Dashboard</b><a href="/logout">Logout</a></div>
+<div class="wrap">
+<div class="card"><h2 style="margin:0">Welcome! 👋</h2><p>Total Interviews: <b>{{ stats.total if stats else 0 }}</b> | Avg Score: <b>{{ stats.avg_score if stats else 0 }}%</b></p></div>
+
+<div class="tabs">
+<button class="active" onclick="show('q',this)">❓ Questions</button>
+<button onclick="show('s',this)">📚 Study Materials</button>
+<button onclick="show('r',this)">📄 Resume Match</button>
+<button onclick="show('i',this)">🎤 My Interviews</button>
 </div>
+
+<div id="q" class="card">
+<h3>Interview Questions</h3>
+<div class="q"><b>1. Tell me about yourself?</b><div class="ans">Ans: Name, degree, skills, 1 project, career goal - 1 minute il parayu.</div></div>
+<div class="q"><b>2. Why should we hire you?</b><div class="ans">Ans: Skills + project experience + fast learner ennu parayu.</div></div>
+<div class="q"><b>3. What is Python?</b><div class="ans">Ans: Easy, high-level programming language. Web, AI, Data ku use cheyyum.</div></div>
+<div class="q"><b>4. What is HTML & CSS?</b><div class="ans">Ans: HTML = structure, CSS = design/styling.</div></div>
+<div class="q"><b>5. Tell about your project?</b><div class="ans">Ans: Problem, nee enthu cheythu, enthu result kitti - enna order il parayu.</div></div>
+<div class="q"><b>6. What are your strengths?</b><div class="ans">Ans: Hardworking, quick learner - example sahitham parayu.</div></div>
+</div>
+
+<div id="s" class="card hidden">
+<h3>Study Materials 📚</h3>
+<p><b>Python Notes:</b> <a class="link" href="https://www.w3schools.com/python/" target="_blank">W3Schools Python →</a></p>
+<p><b>HTML Notes:</b> <a class="link" href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML →</a></p>
+<p><b>SQL Notes:</b> <a class="link" href="https://www.w3schools.com/sql/" target="_blank">W3Schools SQL →</a></p>
+<p><b>HR Interview Tips:</b> <a class="link" href="https://www.indeed.com/career-advice/interviewing" target="_blank">Indeed Interview Guide →</a></p>
+<p><b>Resume Tips:</b> 1 page, skills clear aayi, project with result, no spelling mistake.</p>
+</div>
+
+<div id="r" class="card hidden">
+<h3>Resume Match Checker 📄</h3>
+<p>Ninte resume text ivide paste cheyyu, job nu match % kaanikkam.</p>
+<textarea id="resume" placeholder="Paste your resume here... Eg: Python, HTML, SQL, Communication..."></textarea>
+<input id="job" placeholder="Job role: Eg: Python Developer" value="Python Developer">
+<button class="btn" onclick="check()">Check Match %</button>
+<div style="margin-top:14px"><div class="bar"><div class="fill" id="fill"></div></div><h2 id="result">Match: 0%</h2><p id="missing"></p></div>
+</div>
+
+<div id="i" class="card hidden">
+<h3>My Interviews 🎤</h3>
+{% if sessions %}
+{% for s in sessions %}
+<div class="q"><b>{{ s.title if s.title else 'Interview' }}</b><br>Score: {{ s.score if s.score else 0 }} | Date: {{ s.created_at if s.created_at else '' }}</div>
+{% endfor %}
+{% else %}
+<p>Innum interview cheythittilla. Questions padichittu ready aaku!</p>
+{% endif %}
+</div>
+
+</div>
+<script>
+function show(id,btn){
+['q','s','r','i'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function check(){
+let text=document.getElementById('resume').value.toLowerCase();
+let skills=['python','html','css','sql','communication','project','javascript','excel'];
+let found=skills.filter(s=>text.includes(s));
+let pct=Math.round((found.length/skills.length)*100);
+document.getElementById('fill').style.width=pct+'%';
+document.getElementById('result').innerText='Match: '+pct+'%';
+document.getElementById('missing').innerText='Found: '+found.join(', ')+' | Missing: '+skills.filter(s=>!text.includes(s)).join(', ');
+if(!text){alert('Resume paste cheyyu!')}
+}
+</script>
 </body>
 </html>
