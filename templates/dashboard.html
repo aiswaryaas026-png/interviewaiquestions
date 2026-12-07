@@ -1,82 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Student Dashboard</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - InterviewAI</title>
 <style>
-*{box-sizing:border-box} body{font-family:'Segoe UI',Arial;background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;margin:0}
-.top{background:rgba(0,0,0,.25);color:white;padding:16px 20px;display:flex;justify-content:space-between}
-.top a{color:white;background:#ff4757;padding:9px 16px;border-radius:20px;text-decoration:none;font-weight:bold}
-.wrap{max-width:920px;margin:auto;padding:16px}
-.welcome{background:linear-gradient(135deg,#ff6b6b,#feca57);color:white;padding:22px;border-radius:20px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.tabs button{border:0;padding:11px 18px;border-radius:25px;background:white;font-weight:bold;cursor:pointer}
-.tabs button.active{background:#1e293b;color:white}
-.card{background:white;padding:20px;border-radius:20px;margin-top:14px}
-.hidden{display:none}
-.btn{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:0;padding:13px 20px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;font-size:16px}
-.btn2{background:linear-gradient(135deg,#00b894,#00cec9)}
-textarea,input,select{width:100%;padding:13px;border-radius:12px;border:2px solid #dfe6e9;margin:8px 0;font-size:15px}
-.q{background:#f8f9ff;border-left:5px solid #667eea;padding:14px;border-radius:12px;margin:10px 0}
-.cat{font-size:12px;background:#667eea;color:white;padding:3px 10px;border-radius:20px}
-.bar{height:14px;background:#dfe6e9;border-radius:20px;overflow:hidden}
-.fill{height:14px;background:linear-gradient(90deg,#00b894,#00cec9);width:0%}
-.filter button{border:0;padding:8px 12px;border-radius:20px;margin:4px;cursor:pointer;font-weight:bold;background:#dfe6e9;font-size:13px}
-.filter button.active{background:#667eea;color:white}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
+body{background:#f1f5f9;color:#0f172a;min-height:100vh;padding-bottom:40px}
+.topbar{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:800;display:flex;gap:8px;align-items:center}
+.logo a{color:#0f172a;text-decoration:none}
+.logo span{font-weight:400;font-size:13px;color:#64748b;margin-left:6px}
+.logout{background:#0f172a;color:white;border:none;padding:8px 18px;border-radius:999px;font-weight:600;cursor:pointer}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.welcome{background:linear-gradient(90deg,#0ea5e9,#2563eb);border-radius:20px;padding:26px 28px;color:white;box-shadow:0 10px 25px rgba(37,99,235,.25)}
+.welcome h1{font-size:30px;margin-bottom:8px}
+.welcome p{opacity:.95;font-size:14px;line-height:1.5}
+.welcome b{display:inline-block;margin-top:10px;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px}
+.tabs{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.tab{background:white;color:#334155;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #e2e8f0}
+.tab.active{background:#0f172a;color:white;border-color:#0f172a}
+.card{background:white;border-radius:20px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+.card h2{font-size:17px;color:#2563eb;margin-bottom:16px}
+label{font-size:13px;color:#475569;display:block;margin-bottom:6px;font-weight:600}
+select,input{width:100%;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;font-size:14px;outline:none;margin-bottom:12px;background:#f8fafc}
+select:focus,input:focus{border-color:#2563eb}
+.btn-start{width:100%;background:#f97316;color:white;border:none;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+.btn-start:hover{background:#ea580c}
+.qhead{font-size:16px;font-weight:800;margin:22px 0 12px;color:#0f172a}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.f{padding:6px 12px;border-radius:999px;border:1px solid #e2e8f0;background:white;font-size:12px;cursor:pointer;color:#334155}
+.f.active{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;font-weight:700}
+.note{font-size:12px;color:#64748b;margin-top:12px;text-align:center}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:22px;display:block;color:#2563eb}
+.stat span{font-size:11px;color:#64748b}
+@media(max-width:700px){.stats-row{grid-template-columns:1fr}.welcome h1{font-size:24px}}
 </style>
 </head>
 <body>
-<div class="top"><b>InterviewPrep - Student Dashboard</b><a href="/logout">Logout</a></div>
-<div class="wrap">
-<div class="welcome"><h2 style="margin:0">Welcome Back!</h2><p>Trending Skills 2026 - 70+ Questions | AI, Data, Cloud, Cyber, UI/UX, Marketing</p><b>Total Interviews: {{ stats.total if stats else 0 }}</b></div>
-<div class="tabs">
-<button class="active" onclick="show('mock',this)">Mock Interview</button>
-<button onclick="show('s',this)">Study Materials</button>
-<button onclick="show('r',this)">Resume Match</button>
-<button onclick="show('i',this)">My Interviews</button>
-</div>
-<div id="mock" class="card">
-<h3 style="color:#667eea">Mock Interview - Choose Trending Skill</h3>
-<select id="catSelect"><option value="ALL">All Skills - Mixed</option><option value="HR">HR</option><option value="Python">Python</option><option value="Web">Web Development</option><option value="AI">AI / ML / Prompt</option><option value="Data">Data Analyst / Power BI</option><option value="Cloud">Cloud / AWS</option><option value="Cyber">Cyber Security</option><option value="UIUX">UI/UX Design</option><option value="Marketing">Digital Marketing</option><option value="SQL">SQL</option></select>
-<div id="startBox"><p>Select a trending skill and start.</p><button class="btn btn2" onclick="startInterview()">Start Interview</button></div>
-<div id="quizBox" class="hidden"><p id="progress"></p><h3 id="qtext"></h3><textarea id="ans" placeholder="Type your answer here..."></textarea><button class="btn" onclick="nextQ()">Next Question</button></div>
-<div id="resultBox" class="hidden"><h2 id="scoreText"></h2><p id="feedback"></p><button class="btn btn2" onclick="startInterview()">Try Again</button></div>
-<h3>Question Bank - 70+ Trending Questions</h3>
-<div class="filter"><button class="active" onclick="filterQ('ALL',this)">All</button><button onclick="filterQ('HR',this)">HR</button><button onclick="filterQ('Python',this)">Python</button><button onclick="filterQ('Web',this)">Web</button><button onclick="filterQ('AI',this)">AI</button><button onclick="filterQ('Data',this)">Data</button><button onclick="filterQ('Cloud',this)">Cloud</button><button onclick="filterQ('Cyber',this)">Cyber</button><button onclick="filterQ('UIUX',this)">UI/UX</button><button onclick="filterQ('Marketing',this)">Marketing</button><button onclick="filterQ('SQL',this)">SQL</button></div>
-<input id="search" placeholder="Search... Example: AI, AWS, Figma, SEO" oninput="filterQ(currentCat,null)"><div id="allQs"></div>
-</div>
-<div id="s" class="card hidden"><h3>Study Materials - Trending Skills</h3><div class="q"><b>AI / Prompt Engineering</b><br><a href="https://www.coursera.org/learn/prompt-engineering" target="_blank">Prompt Engineering Course</a></div><div class="q"><b>Data Analyst</b><br><a href="https://www.w3schools.com/excel/" target="_blank">Excel</a> | <a href="https://learn.microsoft.com/en-us/power-bi/" target="_blank">Power BI</a></div><div class="q"><b>Cloud AWS</b><br><a href="https://aws.amazon.com/training/" target="_blank">AWS Training</a></div><div class="q"><b>Cyber Security</b><br><a href="https://www.cybrary.it/" target="_blank">Cybrary</a></div><div class="q"><b>UI/UX</b><br><a href="https://www.figma.com/resources/learn-design/" target="_blank">Figma Learn</a></div><div class="q"><b>Digital Marketing</b><br><a href="https://skillshop.withgoogle.com/" target="_blank">Google Skillshop</a></div><div class="q"><b>Python / Web / SQL</b><br><a href="https://www.w3schools.com/" target="_blank">W3Schools</a></div></div>
 
-<div id="r" class="card hidden">
-<h3>📄 Resume Match Checker + Upload</h3>
-<div style="background:#f0f3ff;padding:14px;border-radius:12px;border:2px dashed #667eea;text-align:center">
-<b>📎 Upload Resume (PDF / TXT)</b><br>
-<input type="file" id="resumeFile" accept=".pdf,.txt" onchange="handleFile(event)">
-<p id="fileName" style="font-size:13px;color:#667eea;font-weight:bold"></p>
-<p style="font-size:12px">OR paste below</p>
-</div>
-<textarea id="resume" placeholder="Paste your resume here... Or upload file above, it will auto-fill here"></textarea>
-<select id="jobRole"><option>AI / Data Analyst</option><option>Python Developer</option><option>Web Developer</option><option>Digital Marketing</option><option>UI/UX Designer</option><option>Cyber Security</option><option>Cloud / AWS</option></select>
-<button class="btn" onclick="check()">Check Match Percentage</button>
-<div style="margin-top:12px"><div class="bar"><div class="fill" id="fill"></div></div><h2 id="result">Match: 0%</h2><p id="missing"></p></div>
+<div class="topbar">
+  <div class="logo">💙 <a href="/">InterviewAI</a> <span>- Student Dashboard</span></div>
+  <button class="logout" onclick="location.href='/logout'">Logout</button>
 </div>
 
-<div id="i" class="card hidden"><h3>My Interviews</h3>{% if sessions %}{% for s in sessions %}<div class="q">{{ s.title if s.title else 'Interview' }} - Score: {{ s.score if s.score else 0 }}</div>{% endfor %}{% else %}<p>No interviews completed yet.</p>{% endif %}</div>
+<div class="container">
+  <div class="welcome">
+    <h1>Welcome Back! 👋</h1>
+    <p>Trending Skills 2026 - 70+ Questions | AI, Data, Cloud, Cyber, UI/UX, Marketing</p>
+    <b>Total Interviews: {{ total_interviews | default(0) }}</b>
+    <b style="margin-left:8px">⭐ Keep going, you're doing great!</b>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(this,'mock')">Mock Interview</button>
+    <button class="tab" onclick="showTab(this,'study')">Study Materials</button>
+    <button class="tab" onclick="showTab(this,'resume')">Resume Match</button>
+    <button class="tab" onclick="showTab(this,'my')">My Interviews</button>
+  </div>
+
+  <div class="card" id="mock">
+    <h2>Mock Interview - Choose Trending Skill</h2>
+    <form method="POST" action="/start_interview">
+      <label>Select Skill</label>
+      <select name="skill" required>
+        <option value="All Skills - Mixed">All Skills - Mixed</option>
+        <option value="AI">AI</option>
+        <option value="Python">Python</option>
+        <option value="HR">HR</option>
+        <option value="Web">Web</option>
+        <option value="Data">Data</option>
+        <option value="Cloud">Cloud</option>
+        <option value="Cyber">Cyber</option>
+        <option value="UI/UX">UI/UX</option>
+        <option value="Marketing">Marketing</option>
+        <option value="SQL">SQL</option>
+      </select>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px">Select a trending skill and start.</p>
+      <button type="submit" class="btn-start">▶ Start Interview</button>
+    </form>
+
+    <div class="qhead">Question Bank - 70+ Trending Questions</div>
+    <div class="filters">
+      <button class="f active" onclick="filterQ(this,'All')">All</button>
+      <button class="f" onclick="filterQ(this,'HR')">HR</button>
+      <button class="f" onclick="filterQ(this,'Python')">Python</button>
+      <button class="f" onclick="filterQ(this,'Web')">Web</button>
+      <button class="f" onclick="filterQ(this,'AI')">AI</button>
+      <button class="f" onclick="filterQ(this,'Data')">Data</button>
+      <button class="f" onclick="filterQ(this,'Cloud')">Cloud</button>
+      <button class="f" onclick="filterQ(this,'Cyber')">Cyber</button>
+      <button class="f" onclick="filterQ(this,'UI/UX')">UI/UX</button>
+      <button class="f" onclick="filterQ(this,'Marketing')">Marketing</button>
+      <button class="f" onclick="filterQ(this,'SQL')">SQL</button>
+    </div>
+    <input type="text" id="qSearch" placeholder="Search... Example: AI, AWS, Figma, SEO" onkeyup="searchQ()">
+
+    <div class="stats-row">
+      <div class="stat"><b>70+</b><span>Questions</span></div>
+      <div class="stat"><b>10</b><span>Categories</span></div>
+      <div class="stat"><b>2026</b><span>Trending Skills</span></div>
+    </div>
+    <p class="note">Tip: Mock Interview start cheythal, ninte score dashboard il kanam.</p>
+
+    {% if questions %}
+    <div style="margin-top:18px">
+      {% for q in questions %}
+      <div style="background:#f8fafc;padding:12px 14px;border-radius:12px;margin-bottom:8px;font-size:13px;line-height:1.5;border:1px solid #e2e8f0">
+        <b>{{ q.category | default('General') }}:</b> {{ q.question | default(q) }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card" id="study" style="display:none">
+    <h2>📚 Study Materials</h2>
+    <p style="font-size:14px;line-height:1.6;color:#475569">AI, Python, HR okke study notes ivide varum. Ippo Mock Interview il practice cheyyu!</p>
+    <button class="btn-start" style="margin-top:14px" onclick="showTab(document.querySelectorAll('.tab')[0],'mock')">Go to Practice →</button>
+  </div>
+
+  <div class="card" id="resume" style="display:none">
+    <h2>📄 Resume Match</h2>
+    <p style="font-size:14px;line-height:1.6;color:#475569">Resume upload cheythu, ninte skill nu match aaya questions kittum.</p>
+    <button class="btn-start" style="margin-top:14px" onclick="location.href='/resume'">Upload Resume →</button>
+  </div>
+
+  <div class="card" id="my" style="display:none">
+    <h2>🕒 My Interviews</h2>
+    <p style="font-size:14px;line-height:1.6;color:#475569">Total Interviews: <b>{{ total_interviews | default(0) }}</b><br>Interview kazhinju kazhinju ivide history kanam.</p>
+  </div>
+
 </div>
+
 <script>
-let allQs=[["HR","Tell me about yourself?"],["HR","Why should we hire you?"],["HR","What are your strengths and weaknesses?"],["HR","Where do you see yourself in 5 years?"],["HR","Tell us about your project and your role?"],["HR","How do you handle pressure and deadlines?"],["HR","Why do you want to join our company?"],["HR","How do you handle failure?"],["Python","What is Python? Why is it popular in 2026?"],["Python","Difference between list and tuple?"],["Python","What is OOP? Explain with example."],["Python","What is a function? What is lambda?"],["Python","What is Flask / Django?"],["Python","How do you use Python for automation?"],["Web","What is HTML, CSS and JavaScript?"],["Web","Difference between frontend and backend?"],["Web","What is React? Why is it trending?"],["Web","What is API? Give example."],["Web","What is responsive design?"],["Web","How does a website work from browser to server?"],["AI","What is Artificial Intelligence?"],["AI","Difference between AI, ML and Deep Learning?"],["AI","What is Prompt Engineering? Give a good prompt example."],["AI","What is ChatGPT? How does it work?"],["AI","What is Generative AI? Examples?"],["AI","How can AI be used in business?"],["AI","What is the future of AI in jobs?"],["AI","What is an LLM?"],["Data","What is Data Analysis?"],["Data","Difference between Excel and Power BI?"],["Data","What is Power BI Dashboard? How do you make one?"],["Data","What is data cleaning?"],["Data","What is a Pivot Table?"],["Data","How do you find insights from data?"],["Data","What is SQL used for in Data Analysis?"],["Data","What is Data Visualization?"],["Cloud","What is Cloud Computing?"],["Cloud","What is AWS? Name 3 AWS services."],["Cloud","Difference between EC2 and S3?"],["Cloud","What is SaaS, PaaS, IaaS?"],["Cloud","Why do companies move to cloud?"],["Cloud","What is cloud security?"],["Cyber","What is Cyber Security?"],["Cyber","What is phishing? How to prevent it?"],["Cyber","Difference between virus and malware?"],["Cyber","What is firewall?"],["Cyber","What is 2FA? Why is it important?"],["Cyber","What is ethical hacking?"],["UIUX","What is UI and UX? Difference?"],["UIUX","What is Figma? What do you use it for?"],["UIUX","What is wireframe and prototype?"],["UIUX","What makes a good mobile app design?"],["UIUX","What is user research?"],["UIUX","Difference between UI and UX with example?"],["Marketing","What is Digital Marketing?"],["Marketing","What is SEO? How does it work?"],["Marketing","Difference between SEO and SEM?"],["Marketing","What is Instagram marketing? How to grow a page?"],["Marketing","What is content marketing?"],["Marketing","What is Google Ads?"],["SQL","What is SQL? What is a database?"],["SQL","What is Primary Key and Foreign Key?"],["SQL","What is JOIN? Types of JOIN?"],["SQL","Write query to get students with marks > 80."],["SQL","Difference between WHERE and HAVING?"],["SQL","What is GROUP BY?"]];
-let currentCat='ALL', filtered=[], idx=0, answers=[];
-function renderList(){let s=document.getElementById('search').value.toLowerCase();let list=allQs.filter(x=>(currentCat==='ALL'||x[0]===currentCat)&&(x[1].toLowerCase().includes(s)));document.getElementById('allQs').innerHTML=list.map((q,i)=>`<div class="q"><span class="cat">${q[0]}</span><br><b>${i+1}. ${q[1]}</b></div>`).join('');}
-function filterQ(c,btn){if(c)currentCat=c;document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');renderList();}
-renderList();
-function show(id,btn){['mock','s','r','i'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function startInterview(){let cat=document.getElementById('catSelect').value;filtered=allQs.filter(x=>cat==='ALL'||x[0]===cat);idx=0;answers=[];document.getElementById('startBox').classList.add('hidden');document.getElementById('resultBox').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');showQ();}
-function showQ(){document.getElementById('progress').innerText=`Question ${idx+1} / ${filtered.length} - ${filtered[idx][0]}`;document.getElementById('qtext').innerText=filtered[idx][1];document.getElementById('ans').value='';}
-function nextQ(){let a=document.getElementById('ans').value.trim();if(!a){alert('Please type your answer!');return;}answers.push(a);idx++;if(idx<filtered.length){showQ();}else{document.getElementById('quizBox').classList.add('hidden');document.getElementById('resultBox').classList.remove('hidden');let total=answers.reduce((s,x)=>s+x.length,0);let score=Math.min(100,Math.round(40+(total/10)));document.getElementById('scoreText').innerText=`Your Score: ${score}/100`;document.getElementById('feedback').innerText=score>70?'Excellent! You are ready for interviews.':'Good attempt! Practice more and write longer, detailed answers.';}}
-function handleFile(e){let file=e.target.files[0];if(!file)return;document.getElementById('fileName').innerText='Selected: '+file.name;if(file.name.endsWith('.txt')){let r=new FileReader();r.onload=()=>{document.getElementById('resume').value=r.result;alert('Resume uploaded! Now click Check Match');};r.readAsText(file);}else if(file.name.endsWith('.pdf')){let r=new FileReader();r.onload=async()=>{let typed=new Uint8Array(r.result);let pdf=await pdfjsLib.getDocument(typed).promise;let text='';for(let i=1;i<=pdf.numPages;i++){let p=await pdf.getPage(i);let c=await p.getTextContent();text+=c.items.map(x=>x.str).join(' ')+' ';}document.getElementById('resume').value=text;alert('PDF Resume uploaded! Now click Check Match');};r.readAsArrayBuffer(file);}else{alert('Please upload PDF or TXT');}}
-function check(){let t=document.getElementById('resume').value.toLowerCase();let skills=['python','ai','prompt','power bi','excel','sql','aws','cloud','figma','seo','marketing','cyber','javascript','communication','project'];let f=skills.filter(s=>t.includes(s));let p=Math.round(f.length/skills.length*100);document.getElementById('fill').style.width=p+'%';document.getElementById('result').innerText='Match: '+p+'%';document.getElementById('missing').innerText='Found: '+f.join(', ')+' | Missing: '+skills.filter(s=>!t.includes(s)).join(', ');if(!t)alert('Please paste your resume!');}
+function showTab(btn,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['mock','study','resume','my'].forEach(x=>document.getElementById(x).style.display='none');
+  document.getElementById(id).style.display='block';
+}
+function filterQ(btn,cat){
+  document.querySelectorAll('.f').forEach(f=>f.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('qSearch').value = cat==='All'?'':cat;
+}
+function searchQ(){}
 </script>
 </body>
 </html>
