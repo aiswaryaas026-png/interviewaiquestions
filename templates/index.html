@@ -16,7 +16,6 @@
       radial-gradient(circle at 50% 50%, #1e0a3a 0%, #0a0015 70%);
     overflow-x:hidden;
   }
-  /* NAVBAR */
   nav{
     max-width:1100px;margin:20px auto 0;
     background:rgba(255,255,255,0.08);
@@ -26,10 +25,11 @@
     display:flex;align-items:center;justify-content:space-between;
     backdrop-filter:blur(10px);
   }
-  .logo{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .logo{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;color:white}
   .logo span{font-size:22px}
   nav ul{display:flex;gap:22px;list-style:none;font-size:13px;color:#cbd5e1}
   nav ul li{cursor:pointer}
+  nav ul li a{color:#cbd5e1;text-decoration:none}
   .nav-btns{display:flex;gap:10px}
   .btn-outline{
     background:transparent;border:1px solid rgba(255,255,255,0.3);
@@ -39,11 +39,9 @@
     background:#a855f7;border:none;color:white;
     padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;
   }
-  /* HERO */
   .hero{max-width:1100px;margin:40px auto;padding:0 20px}
   .hero h1{font-size:52px;line-height:1.1;font-weight:800}
   .hero p{color:#c4b5fd;margin:10px 0 22px;font-size:15px;max-width:750px;line-height:1.5}
-  /* SEARCH */
   .search-box{
     background:rgba(255,255,255,0.08);
     border:1px solid rgba(255,255,255,0.2);
@@ -58,7 +56,6 @@
     background:#c084fc;color:white;border:none;
     padding:9px 22px;border-radius:999px;font-weight:600;cursor:pointer;
   }
-  /* BUTTONS */
   .hero-btns{display:flex;gap:12px;margin:20px 0 30px;justify-content:center}
   .btn-start{
     background:#a855f7;color:white;border:none;
@@ -68,7 +65,6 @@
     background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);
     padding:11px 22px;border-radius:999px;cursor:pointer;
   }
-  /* CARDS */
   .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .card{
     background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
@@ -85,13 +81,11 @@
     display:inline-block;margin-top:12px;font-size:11px;
     background:rgba(255,255,255,0.12);padding:4px 10px;border-radius:6px;color:#e9d5ff;
   }
-  /* STATS */
   .stats{display:flex;justify-content:center;gap:30px;margin:25px 0 10px;text-align:center}
   .stats b{font-size:22px;display:block}
   .stats span{font-size:11px;color:#a1a1aa}
   .trusted{text-align:center;color:#64748b;font-size:11px;margin-top:15px}
   .trusted b{color:#94a3b8;margin:0 8px}
-
   @media(max-width:768px){
     .hero h1{font-size:34px}
     nav ul{display:none}
@@ -103,13 +97,17 @@
 <body>
 
 <nav>
-  <div class="logo"><span>💜</span> InterviewAI</div>
+  <a class="logo" href="/"><span>💜</span> InterviewAI</a>
   <ul>
-    <li>Features</li><li>Categories</li><li>Practice</li><li>Resources</li><li>Pricing</li>
+    <li><a href="/login">Features</a></li>
+    <li><a href="/login">Categories</a></li>
+    <li><a href="/login">Practice</a></li>
+    <li><a href="/login">Resources</a></li>
+    <li><a href="/login">Pricing</a></li>
   </ul>
   <div class="nav-btns">
-    <button class="btn-outline">Sign In</button>
-    <button class="btn-purple">Get Started</button>
+    <button class="btn-outline" onclick="location.href='/login'">Sign In</button>
+    <button class="btn-purple" onclick="location.href='/register'">Get Started</button>
   </div>
 </nav>
 
@@ -124,27 +122,27 @@
   </div>
 
   <div class="hero-btns">
-    <button class="btn-start" onclick="location.href='#cards'">✦ Start Practice Now</button>
-    <button class="btn-explore" onclick="location.href='#cards'">→ Explore Questions</button>
+    <button class="btn-start" onclick="location.href='/register'">✦ Start Practice Now</button>
+    <button class="btn-explore" onclick="location.href='/login'">→ Explore Questions</button>
   </div>
 
   <div class="cards" id="cards">
-    <div class="card" onclick="openTopic('llm')">
+    <div class="card" onclick="location.href='/login'">
       <div class="icon">🧠</div>
       <h3>LLM</h3><p>Large Language Models</p>
       <span class="badge">130+ Questions</span>
     </div>
-    <div class="card" onclick="openTopic('rag')">
+    <div class="card" onclick="location.href='/login'">
       <div class="icon">🕸️</div>
       <h3>RAG</h3><p>Retrieval Augmented Generation</p>
       <span class="badge">90+ Questions</span>
     </div>
-    <div class="card" onclick="openTopic('prompt')">
+    <div class="card" onclick="location.href='/login'">
       <div class="icon">✨</div>
       <h3>Prompt Engineering</h3><p>Crafting & optimizing prompts</p>
       <span class="badge">140+ Questions</span>
     </div>
-    <div class="card" onclick="openTopic('python')">
+    <div class="card" onclick="location.href='/login'">
       <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
       <h3>Python</h3><p>Python for AI & Data</p>
       <span class="badge">110+ Questions</span>
@@ -162,15 +160,9 @@
 
 <script>
 function searchQ(){
-  let q = document.getElementById('searchInput').value.toLowerCase();
-  if(q.includes('python')) openTopic('python');
-  else if(q.includes('rag')) openTopic('rag');
-  else if(q.includes('prompt')) openTopic('prompt');
-  else if(q.includes('llm') || q.includes('transformer')) openTopic('llm');
-  else alert('Search result: ' + q + ' - Coming soon in full version');
-}
-function openTopic(t){
-  alert(t.toUpperCase() + ' Questions Page - Coming Soon / Link your existing page here');
+  let q = document.getElementById('searchInput').value;
+  if(!q){ alert('Please type a topic to search'); return; }
+  location.href = '/login';
 }
 </script>
 </body>
