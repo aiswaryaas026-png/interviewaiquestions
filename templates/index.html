@@ -3,136 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InterviewAI - Practice Interviews, Get Hired</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>InterviewAI - AI Interview Questions</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
-body{background:#fff;color:#1e1b2e}
-a{text-decoration:none}
-nav{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:20px;color:#1e1b2e}
-.logo span{color:#7c3aed}
-.nav-links{display:flex;gap:28px;font-size:14px;font-weight:500}
-.nav-links a{color:#4b5563}
-.nav-btns{display:flex;gap:10px;align-items:center}
-.btn-ghost{padding:9px 16px;border:1px solid #e5e7eb;border-radius:8px;color:#1e1b2e;font-weight:600;font-size:14px;background:#fff}
-.btn-purple{padding:9px 18px;background:#7c3aed;color:#fff;border-radius:8px;font-weight:600;font-size:14px;border:none}
-.hero{max-width:1100px;margin:0 auto;padding:48px 20px 20px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:6px;background:#f5f3ff;color:#6d28d9;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid #ddd6fe}
-.hero h1{font-size:52px;line-height:1.05;letter-spacing:-1.5px;margin:16px 0 16px;font-weight:800}
-.hero h1 i{color:#7c3aed;font-style:normal}
-.hero p{font-size:17px;color:#4b5563;line-height:1.6;max-width:480px}
-.search-box{margin-top:24px;display:flex;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:5px;max-width:520px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-.search-box input{flex:1;border:none;outline:none;padding:12px 14px;font-size:14px}
-.search-box button{background:#1e1b2e;color:#fff;border:none;padding:12px 20px;border-radius:8px;font-weight:600;cursor:pointer}
-.hero-btns{margin-top:16px;display:flex;gap:12px}
-.btn-black{background:#1e1b2e;color:#fff;padding:13px 22px;border-radius:8px;font-weight:600;font-size:14px;border:none}
-.btn-white{background:#fff;border:1px solid #d1d5db;padding:13px 22px;border-radius:8px;font-weight:600;font-size:14px}
-.avatars{display:flex;align-items:center;gap:10px;margin-top:22px}
-.avatars .circles{display:flex}
-.avatars .circles span{width:32px;height:32px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;margin-left:-6px}
-.avatars p{font-size:13px;color:#6b7280}
-.avatars p b{color:#1e1b2e}
-.hero-card{background:#faf5ff;border:1px solid #e9d5ff;border-radius:16px;padding:20px}
-.hero-card h3{font-size:14px;margin-bottom:14px}
-.q-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin-bottom:10px}
-.q-card small{font-size:11px;color:#7c3aed;font-weight:700;background:#f5f3ff;padding:3px 8px;border-radius:999px}
-.q-card p{font-size:14px;font-weight:600;margin:8px 0 4px}
-.q-card span{font-size:12px;color:#6b7280}
-.score{margin-top:14px;background:#1e1b2e;color:#fff;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.score b{font-size:20px}
-.score span{font-size:12px;opacity:.8}
-.section{max-width:1100px;margin:0 auto;padding:48px 20px 10px}
-.section h2{font-size:28px;letter-spacing:-0.5px}
-.section p.sub{color:#6b7280;font-size:15px;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
-.card{border:1px solid #e5e7eb;border-radius:14px;padding:18px;background:#fff}
-.card:hover{border-color:#7c3aed}
-.card .icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px;background:#f5f3ff}
-.card h3{font-size:15px}
-.card p{font-size:13px;color:#6b7280;margin:6px 0 12px;line-height:1.5}
-.card a{font-size:13px;color:#7c3aed;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.step{border:1px solid #e5e7eb;border-radius:14px;padding:20px}
-.step b{font-size:28px;color:#ddd6fe}
-.step h3{margin:10px 0 6px;font-size:16px}
-.step p{font-size:13px;color:#6b7280;line-height:1.6}
-.testi{background:#faf5ff;border-top:1px solid #e9d5ff;margin-top:48px;padding:48px 0}
-.testi-inner{max-width:1100px;margin:0 auto;padding:0 20px}
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.tcard{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px}
-.tcard p{font-size:14px;line-height:1.6;color:#374151}
-.tcard .who{margin-top:14px;display:flex;gap:10px;align-items:center}
-.tcard .who span{width:36px;height:36px;background:#7c3aed;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.tcard .who b{font-size:13px;display:block}
-.tcard .who small{font-size:12px;color:#6b7280}
-.cta{max-width:1100px;margin:48px auto;padding:0 20px}
-.cta-box{background:#7c3aed;color:#fff;border-radius:16px;padding:36px;text-align:center}
-.cta-box h2{font-size:30px}
-.cta-box p{color:#e9d5ff;margin:10px 0 20px;font-size:15px}
-footer{max-width:1100px;margin:0 auto;padding:24px 20px 40px;display:flex;justify-content:space-between;color:#6b7280;font-size:13px;border-top:1px solid #e5e7eb}
-@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:38px}.grid,.steps,.testi-grid{grid-template-columns:1fr 1fr}.nav-links{display:none}}
-@media(max-width:500px){.grid,.steps,.testi-grid{grid-template-columns:1fr}}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
+  body{
+    background:#0a0015;
+    color:white;
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 85% 30%, #7c3aed 0%, transparent 40%),
+      radial-gradient(circle at 10% 80%, #4c1d95 0%, transparent 35%),
+      radial-gradient(circle at 50% 50%, #1e0a3a 0%, #0a0015 70%);
+    overflow-x:hidden;
+  }
+  nav{
+    max-width:1100px;margin:20px auto 0;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:14px;
+    padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+    backdrop-filter:blur(10px);
+  }
+  .logo{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;color:white}
+  .logo span{font-size:22px}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:13px;color:#cbd5e1}
+  nav ul li{cursor:pointer}
+  nav ul li a{color:#cbd5e1;text-decoration:none}
+  .nav-btns{display:flex;gap:10px}
+  .btn-outline{
+    background:transparent;border:1px solid rgba(255,255,255,0.3);
+    color:white;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;
+  }
+  .btn-purple{
+    background:#a855f7;border:none;color:white;
+    padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .hero{max-width:1100px;margin:40px auto;padding:0 20px}
+  .hero h1{font-size:52px;line-height:1.1;font-weight:800}
+  .hero p{color:#c4b5fd;margin:10px 0 22px;font-size:15px;max-width:750px;line-height:1.5}
+  .search-box{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:999px;padding:6px 6px 6px 16px;
+    display:flex;align-items:center;gap:10px;max-width:850px;
+  }
+  .search-box input{
+    flex:1;background:transparent;border:none;outline:none;color:white;font-size:14px;
+  }
+  .search-box input::placeholder{color:#94a3b8}
+  .search-btn{
+    background:#c084fc;color:white;border:none;
+    padding:9px 22px;border-radius:999px;font-weight:600;cursor:pointer;
+  }
+  .hero-btns{display:flex;gap:12px;margin:20px 0 30px;justify-content:center}
+  .btn-start{
+    background:#a855f7;color:white;border:none;
+    padding:11px 22px;border-radius:999px;font-weight:600;cursor:pointer;
+  }
+  .btn-explore{
+    background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);
+    padding:11px 22px;border-radius:999px;cursor:pointer;
+  }
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:16px;padding:28px 15px;text-align:center;
+    backdrop-filter:blur(10px);cursor:pointer;transition:0.3s;
+  }
+  .card:hover{transform:translateY(-5px);border-color:#a855f7}
+  .card img{width:52px;height:52px;object-fit:contain;margin-bottom:12px}
+  .card .icon{font-size:48px;margin-bottom:10px}
+  .card h3{font-size:15px;margin-bottom:4px}
+  .card p{font-size:11px;color:#a1a1aa;line-height:1.4;margin:0}
+  .badge{
+    display:inline-block;margin-top:12px;font-size:11px;
+    background:rgba(255,255,255,0.12);padding:4px 10px;border-radius:6px;color:#e9d5ff;
+  }
+  .stats{display:flex;justify-content:center;gap:30px;margin:25px 0 10px;text-align:center}
+  .stats b{font-size:22px;display:block}
+  .stats span{font-size:11px;color:#a1a1aa}
+  .trusted{text-align:center;color:#64748b;font-size:11px;margin-top:15px}
+  .trusted b{color:#94a3b8;margin:0 8px}
+  @media(max-width:768px){
+    .hero h1{font-size:34px}
+    nav ul{display:none}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .stats{gap:18px}
+  }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo">Interview<span>AI</span></div>
-  <div class="nav-links"><a href="#">Questions</a><a href="#">Mock Interview</a><a href="#">Roadmaps</a><a href="#">For Colleges</a></div>
-  <div class="nav-btns"><a href="/login" class="btn-ghost">Log in</a><a href="/register" class="btn-purple">Get Started →</a></div>
+  <a class="logo" href="/"><span>💜</span> InterviewAI</a>
+  <ul>
+    <li><a href="/login">Features</a></li>
+    <li><a href="/login">Categories</a></li>
+    <li><a href="/login">Practice</a></li>
+    <li><a href="/login">Resources</a></li>
+    <li><a href="/login">Pricing</a></li>
+  </ul>
+  <div class="nav-btns">
+    <button class="btn-outline" onclick="location.href='/login'">Sign In</button>
+    <button class="btn-purple" onclick="location.href='/register'">Get Started</button>
+  </div>
 </nav>
 
 <div class="hero">
-  <div>
-    <span class="badge">● 2,400+ students practicing this week</span>
-    <h1>Practice interviews.<br>Get hired <i>faster.</i></h1>
-    <p>Real interview questions for AI, Python, Data, Cloud and HR. Practice with our AI chatbot, get instant feedback, and walk into your interview confident.</p>
-    <form class="search-box" action="/login"><input placeholder="Search: e.g. LLM, Python, HR..."><button>Search</button></form>
-    <div class="hero-btns"><a href="/register"><button class="btn-black">Start Practicing — It's Free</button></a><a href="/login"><button class="btn-white">Explore Questions</button></a></div>
-    <div class="avatars"><div class="circles"><span style="background:#7c3aed">AS</span><span style="background:#f59e0b">RK</span><span style="background:#10b981">PM</span><span style="background:#1e1b2e">+2k</span></div><p><b>4.8/5</b> from 1,200+ students</p></div>
+  <h1>AI Interview Questions</h1>
+  <p>Ace your next AI role with practice questions, mock interviews, and expert answers. Generate tailored questions for LLM, RAG, Prompt Engineering, Python & more.</p>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="Search for topics, e.g. transformer attention, embeddings, chain-of-thought...">
+    <button class="search-btn" onclick="searchQ()">→ Search</button>
   </div>
-  <div class="hero-card">
-    <h3>🔥 Trending this week</h3>
-    <div class="q-card"><small>LLM</small><p>What is RAG and why is it used?</p><span>Asked in 12 companies • Medium</span></div>
-    <div class="q-card"><small>PYTHON</small><p>Difference between list and tuple?</p><span>Most asked fresher question • Easy</span></div>
-    <div class="q-card"><small>HR</small><p>Tell me about yourself.</p><span>Asked in every interview • Easy</span></div>
-    <div class="score"><div><span>Your Mock Score</span><br><b>82 / 100</b></div><span>↑ +12 this week</span></div>
+
+  <div class="hero-btns">
+    <button class="btn-start" onclick="location.href='/register'">✦ Start Practice Now</button>
+    <button class="btn-explore" onclick="location.href='/login'">→ Explore Questions</button>
   </div>
+
+  <div class="cards" id="cards">
+    <div class="card" onclick="location.href='/login'">
+      <div class="icon">🧠</div>
+      <h3>LLM</h3><p>Large Language Models</p>
+      <span class="badge">20+ Questions</span>
+    </div>
+    <div class="card" onclick="location.href='/login'">
+      <div class="icon">🕸️</div>
+      <h3>RAG</h3><p>Retrieval Augmented Generation</p>
+      <span class="badge">15+ Questions</span>
+    </div>
+    <div class="card" onclick="location.href='/login'">
+      <div class="icon">✨</div>
+      <h3>Prompt Engineering</h3><p>Crafting & optimizing prompts</p>
+      <span class="badge">20+ Questions</span>
+    </div>
+    <div class="card" onclick="location.href='/login'">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+      <h3>Python</h3><p>Python for AI & Data</p>
+      <span class="badge">15+ Questions</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><b>70+</b><span>Questions<br>Curated for students</span></div>
+    <div><b>10</b><span>Skills<br>To Practice</span></div>
+    <div><b>100%</b><span>Free<br>For students</span></div>
+  </div>
+
+  <div class="trusted">Made for students in <b>Kerala</b> • <b>Final Year Project 2026</b> • by Aiswarya</div>
 </div>
 
-<div class="section">
-  <h2>Browse by skill</h2><p class="sub">Pick a skill, practice real questions asked in 2025-26 interviews.</p>
-  <div class="grid">
-    <div class="card"><div class="icon">🧠</div><h3>Large Language Models</h3><p>Transformer, Fine-tuning, RAG, Prompt Engineering</p><a href="/register">Practice →</a></div>
-    <div class="card"><div class="icon">🐍</div><h3>Python</h3><p>OOP, Decorators, List vs Tuple, DSA basics</p><a href="/register">Practice →</a></div>
-    <div class="card"><div class="icon">📊</div><h3>Data Science</h3><p>SQL, Pandas, ML, Statistics, Projects</p><a href="/register">Practice →</a></div>
-    <div class="card"><div class="icon">💬</div><h3>HR Round</h3><p>Tell me about yourself, Strengths, Salary</p><a href="/register">Practice →</a></div>
-    <div class="card"><div class="icon">☁️</div><h3>Cloud</h3><p>AWS, Azure, Docker, CI/CD</p><a href="/register">Practice →</a></div>
-    <div class="card"><div class="icon">🔒</div><h3>Cyber Security</h3><p>OWASP, Network, Encryption</p><a href="/register">Practice →</a></div>
-    <div class="card"><div class="icon">🎨</div><h3>UI / UX</h3><p>Figma, Design System, User Research</p><a href="/register">Practice →</a></div>
-    <div class="card"><div class="icon">📈</div><h3>Marketing</h3><p>SEO, Funnels, Analytics, Content</p><a href="/register">Practice →</a></div>
-  </div>
-</div>
-
-<div class="section">
-  <h2>How it works</h2>
-  <div class="steps">
-    <div class="step"><b>01</b><h3>Create free account</h3><p>30 seconds. No credit card. Just your email.</p></div>
-    <div class="step"><b>02</b><h3>Pick a skill & practice</h3><p>Choose LLM, Python, HR... Answer questions in chatbot or mock interview.</p></div>
-    <div class="step"><b>03</b><h3>Get feedback & improve</h3><p>Instant tips on your answer. Practice again and improve your score.</p></div>
-  </div>
-</div>
-
-<div class="testi"><div class="testi-inner"><h2 style="font-size:28px">Students are getting placed</h2><div class="testi-grid">
-  <div class="tcard"><p>"I practiced HR + Python for 1 week here. My actual interview had same questions. I felt so confident."</p><div class="who"><span>AS</span><div><b>Aiswarya S.</b><small>Placed in IT Company</small></div></div></div>
-  <div class="tcard"><p>"Chatbot is best. It asks question, I answer, it gives feedback. Like a real interviewer."</p><div class="who"><span>RK</span><div><b>Rahul K.</b><small>B.Tech Student</small></div></div></div>
-  <div class="tcard"><p>"Simple and clean. No confusion. I use it daily before my interviews."</p><div class="who"><span>PM</span><div><b>Priya M.</b><small>MCA Student</small></div></div></div>
-</div></div></div>
-
-<div class="cta"><div class="cta-box"><h2>Your next interview is coming.<br>Are you ready?</h2><p>Join 2,400+ students practicing on InterviewAI.</p><a href="/register"><button style="background:#fff;color:#7c3aed;border:none;padding:13px 26px;border-radius:8px;font-weight:700;cursor:pointer">Start Free Practice →</button></a></div></div>
-
-<footer><span><b style="color:#1e1b2e">InterviewAI</b> — Practice. Improve. Get Hired.</span><span>Made for students • 2026</span></footer>
-
+<script>
+function searchQ(){
+  let q = document.getElementById('searchInput').value;
+  if(!q){ alert('Please type a topic to search'); return; }
+  location.href = '/login';
+}
+</script>
 </body>
 </html>
