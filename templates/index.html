@@ -1,62 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="QxXMbuQdbNh_BSRNdX__oo0tkk8GZ1NADwfnmCoVPeo" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interview AI Questions - Nail Every Interview</title>
+<title>InterviewAI - AI Interview Questions</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#060a1e;color:white;overflow-x:hidden}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 5%;background:rgba(255,255,255,0.03)}
-.logo{font-size:22px;font-weight:800} .logo span{color:#3b82f6}
-nav a{color:#cbd5e1;text-decoration:none;margin:0 14px;font-size:15px}
-.btn{padding:10px 22px;border-radius:30px;text-decoration:none;font-weight:700;font-size:15px}
-.btn-blue{background:#2563eb;color:white!important}
-.btn-outline{border:1px solid #475569;color:white!important}
-.hero{text-align:center;padding:60px 20px 20px;position:relative}
-.badge{display:inline-block;background:rgba(59,130,246,.15);color:#60a5fa;padding:8px 18px;border-radius:30px;font-size:14px;border:1px solid rgba(59,130,246,.4)}
-.hero h1{font-size:52px;line-height:1.15;margin:25px auto;max-width:900px}
-.hero h1 span{color:#3b82f6}
-.hero p{color:#94a3b8;font-size:18px;max-width:650px;margin:0 auto 30px;line-height:1.6}
-.hero-btns{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
-.robot{width:340px;max-width:85%;margin:20px auto;display:block;filter:drop-shadow(0 0 40px #2563eb)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:40px 5% 60px;max-width:1100px;margin:auto}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:28px;border-radius:20px}
-.card h3{margin:12px 0 10px;font-size:20px} .card p{color:#94a3b8;font-size:15px;line-height:1.6}
-.card a{color:#60a5fa;text-decoration:none;font-weight:700;display:inline-block;margin-top:12px}
-@media(max-width:600px){.hero h1{font-size:34px} nav a{display:none}}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
+  body{
+    background:#0a0015;
+    color:white;
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 85% 30%, #7c3aed 0%, transparent 40%),
+      radial-gradient(circle at 10% 80%, #4c1d95 0%, transparent 35%),
+      radial-gradient(circle at 50% 50%, #1e0a3a 0%, #0a0015 70%);
+    overflow-x:hidden;
+  }
+  /* NAVBAR */
+  nav{
+    max-width:1100px;margin:20px auto 0;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:14px;
+    padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+    backdrop-filter:blur(10px);
+  }
+  .logo{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .logo span{font-size:22px}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:13px;color:#cbd5e1}
+  nav ul li{cursor:pointer}
+  .nav-btns{display:flex;gap:10px}
+  .btn-outline{
+    background:transparent;border:1px solid rgba(255,255,255,0.3);
+    color:white;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;
+  }
+  .btn-purple{
+    background:#a855f7;border:none;color:white;
+    padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  /* HERO */
+  .hero{max-width:1100px;margin:40px auto;padding:0 20px}
+  .hero h1{font-size:52px;line-height:1.1;font-weight:800}
+  .hero p{color:#c4b5fd;margin:10px 0 22px;font-size:15px;max-width:750px;line-height:1.5}
+  /* SEARCH */
+  .search-box{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:999px;padding:6px 6px 6px 16px;
+    display:flex;align-items:center;gap:10px;max-width:850px;
+  }
+  .search-box input{
+    flex:1;background:transparent;border:none;outline:none;color:white;font-size:14px;
+  }
+  .search-box input::placeholder{color:#94a3b8}
+  .search-btn{
+    background:#c084fc;color:white;border:none;
+    padding:9px 22px;border-radius:999px;font-weight:600;cursor:pointer;
+  }
+  /* BUTTONS */
+  .hero-btns{display:flex;gap:12px;margin:20px 0 30px;justify-content:center}
+  .btn-start{
+    background:#a855f7;color:white;border:none;
+    padding:11px 22px;border-radius:999px;font-weight:600;cursor:pointer;
+  }
+  .btn-explore{
+    background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);
+    padding:11px 22px;border-radius:999px;cursor:pointer;
+  }
+  /* CARDS */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:16px;padding:28px 15px;text-align:center;
+    backdrop-filter:blur(10px);cursor:pointer;transition:0.3s;
+  }
+  .card:hover{transform:translateY(-5px);border-color:#a855f7}
+  .card img{width:52px;height:52px;object-fit:contain;margin-bottom:12px}
+  .card .icon{font-size:48px;margin-bottom:10px}
+  .card h3{font-size:15px;margin-bottom:4px}
+  .card p{font-size:11px;color:#a1a1aa;line-height:1.4;margin:0}
+  .badge{
+    display:inline-block;margin-top:12px;font-size:11px;
+    background:rgba(255,255,255,0.12);padding:4px 10px;border-radius:6px;color:#e9d5ff;
+  }
+  /* STATS */
+  .stats{display:flex;justify-content:center;gap:30px;margin:25px 0 10px;text-align:center}
+  .stats b{font-size:22px;display:block}
+  .stats span{font-size:11px;color:#a1a1aa}
+  .trusted{text-align:center;color:#64748b;font-size:11px;margin-top:15px}
+  .trusted b{color:#94a3b8;margin:0 8px}
+
+  @media(max-width:768px){
+    .hero h1{font-size:34px}
+    nav ul{display:none}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .stats{gap:18px}
+  }
 </style>
 </head>
 <body>
 
 <nav>
-<div class="logo">🤖 Interview<span>AI</span></div>
-<div>
-<a href="/">Home</a><a href="/login">Interview Questions</a><a href="/login">AI Tools</a><a href="/login">Study Plans</a>
-<a href="/login" class="btn btn-outline">Log In</a>
-<a href="/register" class="btn btn-blue">Sign Up →</a>
-</div>
+  <div class="logo"><span>💜</span> InterviewAI</div>
+  <ul>
+    <li>Features</li><li>Categories</li><li>Practice</li><li>Resources</li><li>Pricing</li>
+  </ul>
+  <div class="nav-btns">
+    <button class="btn-outline">Sign In</button>
+    <button class="btn-purple">Get Started</button>
+  </div>
 </nav>
 
 <div class="hero">
-<div class="badge">✨ #1 AI Interview Preparation Platform</div>
-<h1>Nail Every Interview Question.<br><span>Land Every Job Offer.</span></h1>
-<p>Practice real interview questions, get instant AI feedback, and walk into every interview with total confidence.</p>
-<div class="hero-btns">
-<a href="/register" class="btn btn-blue">🚀 Start Free Practice →</a>
-<a href="/login" class="btn btn-outline">Get a Demo</a>
-</div>
-<img class="robot" src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI Robot">
+  <h1>AI Interview Questions</h1>
+  <p>Ace your next AI role with practice questions, mock interviews, and expert answers. Generate tailored questions for LLM, RAG, Prompt Engineering, Python & more.</p>
+
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="Search for topics, e.g. transformer attention, embeddings, chain-of-thought...">
+    <button class="search-btn" onclick="searchQ()">→ Search</button>
+  </div>
+
+  <div class="hero-btns">
+    <button class="btn-start" onclick="location.href='#cards'">✦ Start Practice Now</button>
+    <button class="btn-explore" onclick="location.href='#cards'">→ Explore Questions</button>
+  </div>
+
+  <div class="cards" id="cards">
+    <div class="card" onclick="openTopic('llm')">
+      <div class="icon">🧠</div>
+      <h3>LLM</h3><p>Large Language Models</p>
+      <span class="badge">130+ Questions</span>
+    </div>
+    <div class="card" onclick="openTopic('rag')">
+      <div class="icon">🕸️</div>
+      <h3>RAG</h3><p>Retrieval Augmented Generation</p>
+      <span class="badge">90+ Questions</span>
+    </div>
+    <div class="card" onclick="openTopic('prompt')">
+      <div class="icon">✨</div>
+      <h3>Prompt Engineering</h3><p>Crafting & optimizing prompts</p>
+      <span class="badge">140+ Questions</span>
+    </div>
+    <div class="card" onclick="openTopic('python')">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+      <h3>Python</h3><p>Python for AI & Data</p>
+      <span class="badge">110+ Questions</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><b>10k+</b><span>Questions<br>Curated by experts</span></div>
+    <div><b>5k+</b><span>Engineers<br>Practicing daily</span></div>
+    <div><b>95%</b><span>Success Rate<br>Interview prepared</span></div>
+  </div>
+
+  <div class="trusted">Trusted by engineers at <b>Open AI</b> <b>Anthropic</b> <b>Meta</b> <b>Google</b> <b>Amazon</b></div>
 </div>
 
-<div class="cards">
-<div class="card"><div style="font-size:32px">💬</div><h3>Interview Questions</h3><p>500+ real questions for IT, HR, Finance, Marketing & more. With perfect answers.</p><a href="/register">Practice Now →</a></div>
-<div class="card"><div style="font-size:32px">🤖</div><h3>AI Mock Interview</h3><p>Talk with AI interviewer, get score, body language & answer feedback instantly.</p><a href="/register">Try AI Interview →</a></div>
-<div class="card"><div style="font-size:32px">📚</div><h3>Study Plans</h3><p>7-day / 30-day smart plan. Day by day what to study, no confusion.</p><a href="/register">View Plans →</a></div>
-<div class="card"><div style="font-size:32px">💼</div><h3>Job Search Tools</h3><p>Resume builder, HR questions, salary tips & job winning tricks.</p><a href="/register">Explore Jobs →</a></div>
-</div>
-
-<p style="text-align:center;color:#64748b;padding-bottom:30px">© 2026 Interview AI Questions • Made for job seekers ❤️</p>
+<script>
+function searchQ(){
+  let q = document.getElementById('searchInput').value.toLowerCase();
+  if(q.includes('python')) openTopic('python');
+  else if(q.includes('rag')) openTopic('rag');
+  else if(q.includes('prompt')) openTopic('prompt');
+  else if(q.includes('llm') || q.includes('transformer')) openTopic('llm');
+  else alert('Search result: ' + q + ' - Coming soon in full version');
+}
+function openTopic(t){
+  alert(t.toUpperCase() + ' Questions Page - Coming Soon / Link your existing page here');
+}
+</script>
 </body>
 </html>
