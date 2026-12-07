@@ -6,148 +6,124 @@
 <title>Student Dashboard - InterviewAI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial,sans-serif}
-body{background:#f1f5f9;color:#0f172a;min-height:100vh;padding-bottom:40px}
+body{background:#f1f5f9;color:#0f172a;min-height:100vh;padding-bottom:80px}
 .topbar{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:19px;font-weight:800;display:flex;gap:8px;align-items:center}
+.logo{font-size:19px;font-weight:800}
 .logo a{color:#0f172a;text-decoration:none}
-.logo span{font-weight:400;font-size:13px;color:#64748b;margin-left:6px}
 .logout{background:#0f172a;color:white;border:none;padding:8px 18px;border-radius:999px;font-weight:600;cursor:pointer}
 .container{max-width:1100px;margin:0 auto;padding:0 20px}
-.welcome{background:linear-gradient(90deg,#0ea5e9,#2563eb);border-radius:20px;padding:26px 28px;color:white;box-shadow:0 10px 25px rgba(37,99,235,.25)}
+.welcome{background:linear-gradient(90deg,#0ea5e9,#2563eb);border-radius:20px;padding:26px 28px;color:white}
 .welcome h1{font-size:30px;margin-bottom:8px}
-.welcome p{opacity:.95;font-size:14px;line-height:1.5}
+.welcome p{font-size:14px;opacity:.95}
 .welcome b{display:inline-block;margin-top:10px;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:13px}
 .tabs{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
-.tab{background:white;color:#334155;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #e2e8f0}
-.tab.active{background:#0f172a;color:white;border-color:#0f172a}
-.card{background:white;border-radius:20px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+.tab{background:white;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #e2e8f0}
+.tab.active{background:#0f172a;color:white}
+.card{background:white;border-radius:20px;padding:24px;border:1px solid #e2e8f0;box-shadow:0 4px 20px rgba(0,0,0,.06)}
 .card h2{font-size:17px;color:#2563eb;margin-bottom:16px}
 label{font-size:13px;color:#475569;display:block;margin-bottom:6px;font-weight:600}
 select,input{width:100%;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;font-size:14px;outline:none;margin-bottom:12px;background:#f8fafc}
-select:focus,input:focus{border-color:#2563eb}
-.btn-start{width:100%;background:#f97316;color:white;border:none;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
-.btn-start:hover{background:#ea580c}
-.qhead{font-size:16px;font-weight:800;margin:22px 0 12px;color:#0f172a}
+.btn-start{width:100%;background:#f97316;color:white;border:none;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+.qhead{font-size:16px;font-weight:800;margin:22px 0 12px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.f{padding:6px 12px;border-radius:999px;border:1px solid #e2e8f0;background:white;font-size:12px;cursor:pointer;color:#334155}
+.f{padding:6px 12px;border-radius:999px;border:1px solid #e2e8f0;background:white;font-size:12px;cursor:pointer}
 .f.active{background:#dbeafe;border-color:#2563eb;color:#1d4ed8;font-weight:700}
-.note{font-size:12px;color:#64748b;margin-top:12px;text-align:center}
 .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center}
 .stat b{font-size:22px;display:block;color:#2563eb}
 .stat span{font-size:11px;color:#64748b}
-@media(max-width:700px){.stats-row{grid-template-columns:1fr}.welcome h1{font-size:24px}}
+/* CHATBOT */
+#chatBtn{position:fixed;bottom:20px;right:20px;background:#2563eb;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:26px;cursor:pointer;box-shadow:0 10px 25px rgba(37,99,235,.4);z-index:999}
+#chatBox{position:fixed;bottom:90px;right:20px;width:350px;max-width:calc(100vw - 40px);height:480px;background:white;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.25);display:none;flex-direction:column;overflow:hidden;z-index:999;border:1px solid #e2e8f0}
+.chat-head{background:#2563eb;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.chat-head b{font-size:14px}
+.chat-head span{font-size:11px;opacity:.85;display:block}
+#chatMsgs{flex:1;padding:14px;overflow-y:auto;background:#f8fafc;display:flex;flex-direction:column;gap:10px}
+.msg{padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.5;max-width:85%}
+.msg.bot{background:white;border:1px solid #e2e8f0;align-self:flex-start}
+.msg.me{background:#2563eb;color:white;align-self:flex-end}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.quick button{background:#dbeafe;border:none;padding:6px 10px;border-radius:999px;font-size:11px;cursor:pointer;font-weight:600;color:#1d4ed8}
+.chat-input{display:flex;padding:10px;gap:8px;border-top:1px solid #e2e8f0;background:white}
+.chat-input input{margin:0}
+.chat-input button{background:#2563eb;color:white;border:none;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+@media(max-width:700px){.stats-row{grid-template-columns:1fr}#chatBox{height:420px}}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="logo">💙 <a href="/">InterviewAI</a> <span>- Student Dashboard</span></div>
-  <button class="logout" onclick="location.href='/logout'">Logout</button>
-</div>
+<div class="topbar"><div class="logo">💙 <a href="/">InterviewAI</a></div><button class="logout" onclick="location.href='/logout'">Logout</button></div>
 
 <div class="container">
-  <div class="welcome">
-    <h1>Welcome Back! 👋</h1>
-    <p>Trending Skills 2026 - 70+ Questions | AI, Data, Cloud, Cyber, UI/UX, Marketing</p>
-    <b>Total Interviews: {{ total_interviews | default(0) }}</b>
-    <b style="margin-left:8px">⭐ Keep going, you're doing great!</b>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" onclick="showTab(this,'mock')">Mock Interview</button>
-    <button class="tab" onclick="showTab(this,'study')">Study Materials</button>
-    <button class="tab" onclick="showTab(this,'resume')">Resume Match</button>
-    <button class="tab" onclick="showTab(this,'my')">My Interviews</button>
-  </div>
+  <div class="welcome"><h1>Welcome Back! 👋</h1><p>Trending Skills 2026 - 70+ Questions | AI, Data, Cloud, Cyber, UI/UX, Marketing</p><b>Total Interviews: {{ total_interviews | default(0) }}</b></div>
+  <div class="tabs"><button class="tab active" onclick="showTab(this,'mock')">Mock Interview</button><button class="tab" onclick="showTab(this,'study')">Study Materials</button><button class="tab" onclick="showTab(this,'resume')">Resume Match</button><button class="tab" onclick="showTab(this,'my')">My Interviews</button></div>
 
   <div class="card" id="mock">
     <h2>Mock Interview - Choose Trending Skill</h2>
     <form method="POST" action="/start_interview">
       <label>Select Skill</label>
-      <select name="skill" required>
-        <option value="All Skills - Mixed">All Skills - Mixed</option>
-        <option value="AI">AI</option>
-        <option value="Python">Python</option>
-        <option value="HR">HR</option>
-        <option value="Web">Web</option>
-        <option value="Data">Data</option>
-        <option value="Cloud">Cloud</option>
-        <option value="Cyber">Cyber</option>
-        <option value="UI/UX">UI/UX</option>
-        <option value="Marketing">Marketing</option>
-        <option value="SQL">SQL</option>
-      </select>
-      <p style="font-size:13px;color:#475569;margin-bottom:12px">Select a trending skill and start.</p>
+      <select name="skill" required><option value="All Skills - Mixed">All Skills - Mixed</option><option value="AI">AI</option><option value="Python">Python</option><option value="HR">HR</option><option value="Web">Web</option><option value="Data">Data</option><option value="Cloud">Cloud</option><option value="Cyber">Cyber</option><option value="UI/UX">UI/UX</option><option value="Marketing">Marketing</option><option value="SQL">SQL</option></select>
       <button type="submit" class="btn-start">▶ Start Interview</button>
     </form>
-
     <div class="qhead">Question Bank - 70+ Trending Questions</div>
-    <div class="filters">
-      <button class="f active" onclick="filterQ(this,'All')">All</button>
-      <button class="f" onclick="filterQ(this,'HR')">HR</button>
-      <button class="f" onclick="filterQ(this,'Python')">Python</button>
-      <button class="f" onclick="filterQ(this,'Web')">Web</button>
-      <button class="f" onclick="filterQ(this,'AI')">AI</button>
-      <button class="f" onclick="filterQ(this,'Data')">Data</button>
-      <button class="f" onclick="filterQ(this,'Cloud')">Cloud</button>
-      <button class="f" onclick="filterQ(this,'Cyber')">Cyber</button>
-      <button class="f" onclick="filterQ(this,'UI/UX')">UI/UX</button>
-      <button class="f" onclick="filterQ(this,'Marketing')">Marketing</button>
-      <button class="f" onclick="filterQ(this,'SQL')">SQL</button>
-    </div>
-    <input type="text" id="qSearch" placeholder="Search... Example: AI, AWS, Figma, SEO" onkeyup="searchQ()">
-
-    <div class="stats-row">
-      <div class="stat"><b>70+</b><span>Questions</span></div>
-      <div class="stat"><b>10</b><span>Categories</span></div>
-      <div class="stat"><b>2026</b><span>Trending Skills</span></div>
-    </div>
-    <p class="note">Tip: Mock Interview start cheythal, ninte score dashboard il kanam.</p>
-
-    {% if questions %}
-    <div style="margin-top:18px">
-      {% for q in questions %}
-      <div style="background:#f8fafc;padding:12px 14px;border-radius:12px;margin-bottom:8px;font-size:13px;line-height:1.5;border:1px solid #e2e8f0">
-        <b>{{ q.category | default('General') }}:</b> {{ q.question | default(q) }}
-      </div>
-      {% endfor %}
-    </div>
-    {% endif %}
+    <div class="filters"><button class="f active">All</button><button class="f">HR</button><button class="f">Python</button><button class="f">AI</button><button class="f">Data</button></div>
+    <input type="text" placeholder="Search... Example: AI, AWS, Figma, SEO">
+    <div class="stats-row"><div class="stat"><b>70+</b><span>Questions</span></div><div class="stat"><b>10</b><span>Categories</span></div><div class="stat"><b>2026</b><span>Trending Skills</span></div></div>
+    {% if questions %}{% for q in questions %}<div style="background:#f8fafc;padding:12px;border-radius:12px;margin-top:8px;font-size:13px">{{ q.question | default(q) }}</div>{% endfor %}{% endif %}
   </div>
+  <div class="card" id="study" style="display:none"><h2>📚 Study Materials</h2><p style="font-size:14px;color:#475569">Mock Interview il practice cheyyu, allenkil chatbot il chodichu nokku!</p></div>
+  <div class="card" id="resume" style="display:none"><h2>📄 Resume Match</h2><p style="font-size:14px;color:#475569">Resume upload cheythu match aaya questions kittum.</p><button class="btn-start" style="margin-top:12px" onclick="location.href='/resume'">Upload Resume →</button></div>
+  <div class="card" id="my" style="display:none"><h2>🕒 My Interviews</h2><p>Total Interviews: <b>{{ total_interviews | default(0) }}</b></p></div>
+</div>
 
-  <div class="card" id="study" style="display:none">
-    <h2>📚 Study Materials</h2>
-    <p style="font-size:14px;line-height:1.6;color:#475569">AI, Python, HR okke study notes ivide varum. Ippo Mock Interview il practice cheyyu!</p>
-    <button class="btn-start" style="margin-top:14px" onclick="showTab(document.querySelectorAll('.tab')[0],'mock')">Go to Practice →</button>
-  </div>
-
-  <div class="card" id="resume" style="display:none">
-    <h2>📄 Resume Match</h2>
-    <p style="font-size:14px;line-height:1.6;color:#475569">Resume upload cheythu, ninte skill nu match aaya questions kittum.</p>
-    <button class="btn-start" style="margin-top:14px" onclick="location.href='/resume'">Upload Resume →</button>
-  </div>
-
-  <div class="card" id="my" style="display:none">
-    <h2>🕒 My Interviews</h2>
-    <p style="font-size:14px;line-height:1.6;color:#475569">Total Interviews: <b>{{ total_interviews | default(0) }}</b><br>Interview kazhinju kazhinju ivide history kanam.</p>
-  </div>
-
+<!-- CHATBOT BUTTON + BOX -->
+<button id="chatBtn" onclick="toggleChat()">💬</button>
+<div id="chatBox">
+  <div class="chat-head"><div><b>🤖 Interview Assistant</b><span>Online • Practice with me</span></div><span style="cursor:pointer;font-size:18px" onclick="toggleChat()">✕</span></div>
+  <div id="chatMsgs"></div>
+  <div class="chat-input"><input id="chatInput" placeholder="Type answer..." onkeypress="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">➤</button></div>
 </div>
 
 <script>
-function showTab(btn,id){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-  ['mock','study','resume','my'].forEach(x=>document.getElementById(x).style.display='none');
-  document.getElementById(id).style.display='block';
+let started=false, qIndex=0, score=0;
+let currentQs=[];
+let allQs={
+ "LLM":["What is LLM? Explain in simple words.","What is Transformer architecture?","What is fine-tuning?"],
+ "Python":["What is difference between list and tuple?","What is Python decorator?","Explain OOP in Python"],
+ "HR":["Tell me about yourself.","Why should we hire you?","Where do you see yourself in 5 years?"],
+ "AI":["What is AI vs ML vs Deep Learning?","What is RAG?","What is Prompt Engineering?"]
+};
+function showTab(btn,id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');['mock','study','resume','my'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';}
+function toggleChat(){
+  let box=document.getElementById('chatBox');
+  let open=box.style.display==='flex';
+  box.style.display=open?'none':'flex';
+  if(!open && !started){started=true;botMsg("Hi! 👋 Njan ninte Interview Assistant aanu.<br>Ethu topic il practice cheyyanam?", true);}
 }
-function filterQ(btn,cat){
-  document.querySelectorAll('.f').forEach(f=>f.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('qSearch').value = cat==='All'?'':cat;
+function botMsg(text, showQuick){
+  let d=document.createElement('div');d.className='msg bot';d.innerHTML=text;
+  document.getElementById('chatMsgs').appendChild(d);
+  if(showQuick){
+    let q=document.createElement('div');q.className='quick';
+    q.innerHTML='<button onclick="pickTopic(\'LLM\')">LLM</button><button onclick="pickTopic(\'Python\')">Python</button><button onclick="pickTopic(\'HR\')">HR</button><button onclick="pickTopic(\'AI\')">AI</button>';
+    document.getElementById('chatMsgs').appendChild(q);
+  }
+  document.getElementById('chatMsgs').scrollTop=99999;
 }
-function searchQ(){}
+function meMsg(text){let d=document.createElement('div');d.className='msg me';d.textContent=text;document.getElementById('chatMsgs').appendChild(d);document.getElementById('chatMsgs').scrollTop=99999;}
+function pickTopic(t){meMsg(t);currentQs=allQs[t];qIndex=0;score=0;setTimeout(()=>botMsg("Super! "+t+" il practice thudangam. <br><br><b>Q1:</b> "+currentQs[0]),500);}
+function sendMsg(){
+  let inp=document.getElementById('chatInput');let v=inp.value.trim();if(!v) return;meMsg(v);inp.value='';
+  if(currentQs.length===0){setTimeout(()=>botMsg("Topic select cheyyu 👆 - LLM, Python, HR, AI il onnu click cheyyu.",true),500);return;}
+  // simple feedback
+  let feedback = v.length>20 ? "Nalla answer! ✅ Clear aayi paranjhu. Oru tip: Example koodi cherkku, mark koodum." : "Kollam! 👍 Konchum koodi detail aakki paranjal super aakum. Example try cheyyu.";
+  setTimeout(()=>botMsg(feedback),600);
+  qIndex++;
+  setTimeout(()=>{
+    if(qIndex < currentQs.length){botMsg("<b>Q"+(qIndex+1)+":</b> "+currentQs[qIndex]);}
+    else{botMsg("🎉 Practice kazhinju! Nee "+currentQs.length+" questions answer cheythu. Vere topic try cheyyamo?",true);currentQs=[];}
+  },1500);
+}
 </script>
 </body>
 </html>
