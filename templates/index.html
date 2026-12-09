@@ -106,8 +106,15 @@
     <li><a href="/login">Pricing</a></li>
   </ul>
   <div class="nav-btns">
+    
+  
+  {% if user_name %}
+    <span style="color:white; font-weight:600;">Hi, {{ user_name }}</span>
+    <button class="btn-purple" onclick="location.href='/logout'">Logout</button>
+  {% else %}
     <button class="btn-outline" onclick="location.href='/login'">Sign In</button>
     <button class="btn-purple" onclick="location.href='/register'">Get Started</button>
+  {% endif %}
   </div>
 </nav>
 
