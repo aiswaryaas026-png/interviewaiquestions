@@ -43,7 +43,7 @@ def login():
             if request.headers.get("X-Requested-With") == "fetch":
                 return jsonify({"success": True, "name": user.name, "email": user.email})
 
-            return redirect(url_for("main.index"))
+            return redirect("/my-interviews")
 
         flash("Invalid email or password", "danger")
 
